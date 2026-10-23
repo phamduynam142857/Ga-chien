@@ -16,7 +16,7 @@ link các phần trong giao diện: https://github.com/phamduynam142857/Ga-chien
 
 III. Quản lý đối tượng (objectmanager):
 1. Đối tượng chính:<br>
-   Người chơi: Gà Coco<br>
+   >Người chơi: Gà Coco<br>
    &nbsp;Quái:<br>
          Quái thường:<br>
                      Gà bị tẩy não (brainwashedChicken)<br>
