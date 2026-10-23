@@ -42,17 +42,17 @@ III. Quản lý đối tượng (objectmanager):
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Xu, ngôi sao (coin, star)<br>
 2. Màn chơi:<br>
 Quản lý mỗi màn chơi sẽ có:<br>
-   Giao diện<br>
-   Thời gian các đợt quái tấn công<br>
-   Boss<br>
-   Chế độ rơi vật phẩm<br>
-   Kết thúc<br>
-   Điểm<br>
-   Kinh nghiệm<br>
-   Thưởng<br>
-   Chiến thắng<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Giao diện<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Thời gian các đợt quái tấn công<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Boss<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Chế độ rơi vật phẩm<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Kết thúc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Điểm<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Kinh nghiệm<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Thưởng<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Chiến thắng<br>
 3. Cửa hàng:<br>
-Giao diện<br>
-Vật phẩm<br>
-Quản lý thanh toán<br>
-Nâng cấp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Giao diện<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Vật phẩm<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Quản lý thanh toán<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nâng cấp<br>
