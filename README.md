@@ -14,7 +14,7 @@ II. Giao diện (interface):
    Quản lý tương tác giữa người dùng và game<br>
 link các phần trong giao diện: https://github.com/phamduynam142857/Ga-chien/tree/main/src/userinterface
 
-III. Quản lý đối tượng (objectmanager):<br>
+III. Quản lý đối tượng (objectmanager):<br><br>
 <img width="347" height="227" alt="image" src="https://github.com/user-attachments/assets/2e7b5613-3395-4567-97c3-470dd97c2139" />
 1. Đối tượng chính:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Người chơi: Gà Coco<br>
