@@ -15,17 +15,44 @@ II. Giao diện (interface):
 link các phần trong giao diện: https://github.com/phamduynam142857/Ga-chien/tree/main/src/userinterface
 
 III. Quản lý đối tượng (objectmanager):
-1. Đối tượng chính:
-   Người chơi: Gà Coco
-   Quái:
-         Quái thường:
-                     Gà bị tẩy não (brainwashedChicken)
-                     Vịt lính (soldierDuck)
-                     Gà Robot (robotChicken)
-                     Lính ưng (eagle)
-         Boss:
-               Bác gà tây khổng lồ (boos1)
-               Vịt đầu đàn (boss2)
-               Vịt Mimi (boss3)
-               Tướng ưng sấm (boss4)
-               Thiên ưng (finalBoss)  
+1. Đối tượng chính:<br>
+   Người chơi: Gà Coco<br>
+   Quái:<br>
+         Quái thường:<br>
+                     Gà bị tẩy não (brainwashedChicken)<br>
+                     Vịt lính (soldierDuck)<br>
+                     Gà Robot (robotChicken)<br>
+                     Lính ưng (eagle)<br>
+         Boss:<br>
+               Bác gà tây khổng lồ (boos1)<br>
+               Vịt đầu đàn (boss2)<br>
+               Vịt Mimi (boss3)<br>
+               Tướng ưng sấm (boss4)<br>
+               Thiên ưng (finalBoss)<br>
+   Vũ khí:<br>
+         Hạt ngô (popcorn)<br>
+         Trứng nổ (bombEgg)<br>
+         Tia gáy (sonicBeam)<br>
+         Lông vũ tên lửa (rocketFeather)<br>
+         Chiêu cuối (Ultimate)<br>
+   Vật phẩm:<br>
+            Thóc (paddy)<br>
+            Khiên rơm (strawShield)<br>
+            Sâu đỏ (redWorm)<br>
+            Xu, ngôi sao (coin, star)<br>
+2. Màn chơi:<br>
+Quản lý mỗi màn chơi sẽ có:<br>
+   Giao diện<br>
+   Thời gian các đợt quái tấn công<br>
+   Boss<br>
+   Chế độ rơi vật phẩm<br>
+   Kết thúc<br>
+   Điểm<br>
+   Kinh nghiệm<br>
+   Thưởng<br>
+   Chiến thắng<br>
+3. Cửa hàng:<br>
+Giao diện<br>
+Vật phẩm<br>
+Quản lý thanh toán<br>
+Nâng cấp<br>
