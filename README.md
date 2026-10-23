@@ -16,26 +16,26 @@ link các phần trong giao diện: https://github.com/phamduynam142857/Ga-chien
 
 III. Quản lý đối tượng (objectmanager):
 1. Đối tượng chính:<br>
-   >Người chơi: Gà Coco<br>
-   &nbsp;Quái:<br>
-         Quái thường:<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;Người chơi: Gà Coco<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;Quái:<br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;>Quái thường:<br>
                      Gà bị tẩy não (brainwashedChicken)<br>
                      Vịt lính (soldierDuck)<br>
                      Gà Robot (robotChicken)<br>
                      Lính ưng (eagle)<br>
-         Boss:<br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;>Boss:<br>
                Bác gà tây khổng lồ (boos1)<br>
                Vịt đầu đàn (boss2)<br>
                Vịt Mimi (boss3)<br>
                Tướng ưng sấm (boss4)<br>
                Thiên ưng (finalBoss)<br>
-   Vũ khí:<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;>Vũ khí:<br>
          Hạt ngô (popcorn)<br>
          Trứng nổ (bombEgg)<br>
          Tia gáy (sonicBeam)<br>
          Lông vũ tên lửa (rocketFeather)<br>
          Chiêu cuối (Ultimate)<br>
-   Vật phẩm:<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;>Vật phẩm:<br>
             Thóc (paddy)<br>
             Khiên rơm (strawShield)<br>
             Sâu đỏ (redWorm)<br>
