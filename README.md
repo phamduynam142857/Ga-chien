@@ -19,7 +19,7 @@ III. Quản lý đối tượng (objectmanager):
    &nbsp;&nbsp;&nbsp;&nbsp;Người chơi: Gà Coco<br>
    &nbsp;&nbsp;&nbsp;&nbsp;Quái:<br>
          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;>Quái thường:<br>
-                     Gà bị tẩy não (brainwashedChicken)<br>
+                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;****Gà bị tẩy não (brainwashedChicken)<br>
                      Vịt lính (soldierDuck)<br>
                      Gà Robot (robotChicken)<br>
                      Lính ưng (eagle)<br>
