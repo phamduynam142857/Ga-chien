@@ -1,6 +1,4 @@
-package entity;
-
-import userinterface.GameFrame;
+package gameobject;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -96,15 +94,13 @@ public abstract class Enemy extends GameObject {
         }
     }
 
-    /** Ra khỏi màn hình (phía dưới) thì hủy để không tốn bộ nhớ. */
-    protected void checkOffScreen() {
-        if (y > GameFrame.SCREEN_HEIGHT) {
-            isAlive = false;
-        }
-    }
-
     /** Vẽ thanh máu nhỏ phía trên quái. */
+    protected boolean showHealthBar = false;   // mặc định ẩn
+
     protected void drawHealthBar(Graphics g) {
+        if(!showHealthBar) return;
+        //Lớp boss chỉ cần đặt showHealthBar = true; trong constructor.
+        //Khi đó các lớp quái thường vẫn gọi drawHealthBar(g) mà không vẽ gì.
         int barHeight = 4;
         int barY = (int) y - 6;
         g.setColor(Color.DARK_GRAY);

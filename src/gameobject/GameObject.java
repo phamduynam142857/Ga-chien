@@ -1,8 +1,8 @@
-package entity;
+package gameobject;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
-
+import userinterface.GameFrame;
 /**
  * Lớp trừu tượng cha của MỌI đối tượng trong game (Player, Enemy, Projectile, Item...).
  * Không thể tạo trực tiếp bằng "new GameObject(...)", chỉ tạo qua lớp con.
@@ -77,6 +77,15 @@ public abstract class GameObject {
 
     /** Tọa độ tâm theo trục Y(tương tự getCenterX). */
     public float getCenterY() { return y + height / 2f; }
+
+    /**
+     * BỔ SUNG: true nếu đối tượng đã ra HẲN khỏi màn hình ở bất kỳ cạnh nào (trên/dưới/trái/phải).
+     * Dùng cho đạn (bay mọi hướng): if (isOutOfScreen()) isAlive = false;
+     */
+    public boolean isOutOfScreen() {
+        return x + width < 0 || x > GameFrame.SCREEN_WIDTH
+                || y + height < 0 || y > GameFrame.SCREEN_HEIGHT;
+    }
 
     /** Kiểm tra va chạm với một đối tượng khác. */
     public boolean intersects(GameObject other) {
