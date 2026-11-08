@@ -1,35 +1,33 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by Fernflower decompiler)
-//
-
 package userinterface;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
+/** Cửa sổ chính của game. Kích thước màn hình lấy từ animation.GameConfig. */
 public class GameFrame extends JFrame {
-    public static final int SCREEN_WIDTH = 1000;
-    public static final int SCREEN_HEIGHT = 600;
-    GamePanel gamePanel;
+
+    private final GamePanel gamePanel;
 
     public GameFrame() {
-        Toolkit toolkit = this.getToolkit();
-        Dimension dimension = toolkit.getScreenSize();
-        this.setBounds((dimension.width - 1000) / 2, (dimension.height - 600) / 2, 1000, 600);
-        this.setDefaultCloseOperation(3);
-        this.gamePanel = new GamePanel();
-        this.add(this.gamePanel);
-        this.addKeyListener(this.gamePanel);
+        super("Gà Chiến: Hành Trình Giành Lại Trái Tim");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+
+        gamePanel = new GamePanel();
+        add(gamePanel);
+        pack();                       // kích thước vùng chơi = preferredSize của GamePanel
+        setLocationRelativeTo(null);  // giữa màn hình
     }
 
     public void startGame() {
-        this.gamePanel.startGame();
+        gamePanel.startGame();
     }
 
     public static void main(String[] args) {
-        GameFrame gameFrame = new GameFrame();
-        gameFrame.setVisible(true);
-        gameFrame.startGame();
+        SwingUtilities.invokeLater(() -> {
+            GameFrame gameFrame = new GameFrame();
+            gameFrame.setVisible(true);
+            gameFrame.startGame();
+        });
     }
 }
