@@ -20,6 +20,11 @@ public final class EnemyFactory {
             case CROW -> new Crow(x);
             case ROBOT_CHICKEN -> new RobotChicken(x);
             case EAGLE -> new Eagle(x);
+            case GIANT_TURKEY_BOSS -> new GiantTurkeyBoss(x);
+            case DUCK_LEADER_BOSS -> new DuckLeaderBoss(x);
+            case MIMI_DUCK_BOSS -> new MimiDuckBoss(x);
+            case THUNDER_EAGLE_BOSS -> new ThunderEagleBoss(x);
+            case SKY_EAGLE_FINAL_BOSS -> new SkyEagleFinalBoss(x);
         };
         enemy.setTarget(target);
         return enemy;
