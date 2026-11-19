@@ -2,7 +2,7 @@
 
 I. Tổng quan:
 1. Tóm tắt:
-•Thể loại: bắn súng cuộn dọc 2D (shoot ’em up) kết hợp RPG nhẹ (cày EXP, nâng cấp).
+-Thể loại: bắn súng cuộn dọc 2D (shoot ’em up) kết hợp RPG nhẹ (cày EXP, nâng cấp).
 •Người chơi: 1 người, mọi lứa tuổi, phong cách hài hước dễ thương.
 •Mục tiêu: vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
 2. Cốt truyện:
