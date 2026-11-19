@@ -7,7 +7,7 @@ I. Tổng quan:
 •Mục tiêu: vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
 2. Cốt truyện:
 •Nhân vật: Coco (gà trống nhỏ, nhát nhưng gáy to), Mimi (cô vịt Coco thầm thương), Thiên Ưng (đại bàng thép, phản diện), Sư phụ Cựa Sắt (gà chọi huyền thoại, người hướng dẫn), Pi (gà con quản lý cửa hàng).
-<img width="64" height="64" alt="south" src="https://github.com/user-attachments/assets/cc4d9758-2a1d-4366-b62a-c1da786b7c61" />
+<img width="64" height="64" alt="south" src="https://github.com/user-attachments/assets/8889d6a2-14f9-42c2-ad57-d6835fd4b9a5" />
 
 •Khởi đầu: Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
 •Diễn biến: Gà trong nông trại bị tẩy não thành lính của Thiên Ưng → Coco đi qua nhiều vùng đất và lên cấp → gặp lại Mimi (bị lợi dụng, phải đánh Coco) → phát hiện Thiên Ưng chỉ muốn chiếm nông trại → trận cuối ở Tổ Đại Bàng, mục tiêu đổi thành “bảo vệ nông trại và cứu Mimi”.
