@@ -1,8 +1,20 @@
 # Gà chiến: Hành trình dành lại trái tym
 
+I. Tổng quan:
+1. Tóm tắt:
+•Thể loại: bắn súng cuộn dọc 2D (shoot ’em up) kết hợp RPG nhẹ (cày EXP, nâng cấp).
+•Người chơi: 1 người, mọi lứa tuổi, phong cách hài hước dễ thương.
+•Mục tiêu: vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
+2. Cốt truyện:
+•Nhân vật: Coco (gà trống nhỏ, nhát nhưng gáy to), Mimi (cô vịt Coco thầm thương), Thiên Ưng (đại bàng thép, phản diện), Sư phụ Cựa Sắt (gà chọi huyền thoại, người hướng dẫn), Pi (gà con quản lý cửa hàng).
+<img width="64" height="64" alt="south" src="https://github.com/user-attachments/assets/cc4d9758-2a1d-4366-b62a-c1da786b7c61" />
+
+•Khởi đầu: Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
+•Diễn biến: Gà trong nông trại bị tẩy não thành lính của Thiên Ưng → Coco đi qua nhiều vùng đất và lên cấp → gặp lại Mimi (bị lợi dụng, phải đánh Coco) → phát hiện Thiên Ưng chỉ muốn chiếm nông trại → trận cuối ở Tổ Đại Bàng, mục tiêu đổi thành “bảo vệ nông trại và cứu Mimi”.
+•3 kết thúc (tùy lựa chọn thoại và điểm Lòng Dũng Cảm): A – Tha thứ (cùng xây lại nông trại), B – Ra đi (mở cho phần 2), C – Trả thù (kết thúc xấu).
+
 I. Cấu trúc game:<br><br>
 <img width="1024" height="459" alt="image" src="https://github.com/user-attachments/assets/6eeb6ed9-8e08-4567-9192-fc9630001c8d" />
-
 
 II. Giao diện (interface):
 1. GameFrame:<br>
