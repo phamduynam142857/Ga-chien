@@ -11,14 +11,16 @@
 * **Dàn nhân vật chính:** 
 #### Dàn nhân vật chính (Demo)
 
+#### Dàn nhân vật chính (Demo)
+
 | Coco | Mimi | Sư phụ Cựa Sắt |
 | :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" alt="Coco" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" alt="Mimi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" alt="Sư phụ Cựa Sắt" /> |
+| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Coco" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Mimi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Sư phụ Cựa Sắt" /> |
 | **Gà trống nhỏ**<br>Nhát nhưng gáy to, quyết tâm luyện tập để mạnh hơn | **Cô vịt**<br>Người Coco thầm thương, bị cuốn vào kế hoạch của Thiên Ưng | **Gà chọi huyền thoại**<br>Người thầy hướng dẫn Coco rèn luyện |
 
 | Pi | Thiên Ưng |
 | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" alt="Pi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="128" alt="Thiên Ưng" /> |
+| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Pi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Thiên Ưng" /> |
 | **Gà con**<br>Quản lý cửa hàng mua đồ & nâng cấp cuối màn | **Đại bàng thép**<br>Phản diện chính, dã tâm chiếm nông trại |
 
 * **Khởi đầu:** Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
