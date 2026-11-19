@@ -8,7 +8,8 @@
 * **Mục tiêu:** Vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
 
 ### 2. Cốt truyện
-* **Dàn nhân vật chính:** 
+#### Dàn nhân vật chính (Demo)
+
 | Coco | Mimi | Sư phụ Cựa Sắt |
 | :---: | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Coco" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Mimi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Sư phụ Cựa Sắt" /> |
