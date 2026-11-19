@@ -8,18 +8,65 @@
 * **Mục tiêu:** Vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
 
 ### 2. Cốt truyện
-#### Dàn nhân vật chính (Demo)
+#### Dàn nhân vật chính
 
-| Coco | Mimi | Sư phụ Cựa Sắt |
-| :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Coco" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Mimi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Sư phụ Cựa Sắt" /> |
-| **Gà trống nhỏ**<br>Nhát nhưng gáy to, quyết tâm luyện tập để mạnh hơn | **Cô vịt**<br>Người Coco thầm thương, bị cuốn vào kế hoạch của Thiên Ưng | **Gà chọi huyền thoại**<br>Người thầy hướng dẫn Coco rèn luyện |
+<table>
+  <tr>
+    <th align="center" width="260">Coco</th>
+    <th align="center" width="260">Mimi</th>
+    <th align="center" width="260">Sư phụ Cựa Sắt</th>
+  </tr>
+  <tr>
+    <td align="center" width="260">
+      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Coco" />
+    </td>
+    <td align="center" width="260">
+      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Mimi" />
+    </td>
+    <td align="center" width="260">
+      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Sư phụ Cựa Sắt" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="260">
+      <b>Gà trống nhỏ</b><br>
+      Nhát nhưng gáy to, quyết tâm luyện tập để mạnh hơn
+    </td>
+    <td align="center" valign="top" width="260">
+      <b>Cô vịt</b><br>
+      Người Coco thầm thương, bị cuốn vào kế hoạch của Thiên Ưng
+    </td>
+    <td align="center" valign="top" width="260">
+      <b>Gà chọi huyền thoại</b><br>
+      Người thầy hướng dẫn Coco rèn luyện
+    </td>
+  </tr>
+</table>
 
-| Pi | Thiên Ưng |
-| :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Pi" /> | <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Thiên Ưng" /> |
-| **Gà con**<br>Quản lý cửa hàng mua đồ & nâng cấp cuối màn | **Đại bàng thép**<br>Phản diện chính, dã tâm chiếm nông trại |
-
+<table>
+  <tr>
+    <th align="center" width="260">Pi</th>
+    <th align="center" width="260">Thiên Ưng</th>
+  </tr>
+  <tr>
+    <td align="center" width="260">
+      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Pi" />
+    </td>
+    <td align="center" width="260">
+      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Thiên Ưng" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="260">
+      <b>Gà con</b><br>
+      Quản lý cửa hàng mua đồ & nâng cấp cuối màn
+    </td>
+    <td align="center" valign="top" width="260">
+      <b>Đại bàng thép</b><br>
+      Phản diện chính, dã tâm chiếm nông trại
+    </td>
+  </tr>
+</table>
 * **Khởi đầu:** Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
 * **Diễn biến:** Gà trong nông trại bị tẩy não thành lính của Thiên Ưng → Coco đi qua nhiều vùng đất và lên cấp → gặp lại Mimi (bị lợi dụng, phải đánh Coco) → phát hiện Thiên Ưng chỉ muốn chiếm nông trại → trận cuối ở Tổ Đại Bàng, mục tiêu đổi thành “bảo vệ nông trại và cứu Mimi”.
 * **3 kết thúc** (tùy lựa chọn thoại và điểm Lòng Dũng Cảm):
