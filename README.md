@@ -105,7 +105,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220" height="170">
       <img width="128" height="128" alt="súng bắn hạt ngô" src="https://github.com/user-attachments/assets/3e487873-9a3a-4f3b-b46d-14e5157828f7" /><br>
-      <b>Hạt Ngô</b>
+      <b>Súng Hạt Ngô</b>
     </td>
     <td align="center" width="220" height="170">
       <img width="64" height="64" alt="Hạt ngô" src="https://github.com/user-attachments/assets/ab9befd0-8b57-4b42-afb7-ce31a8f1bf77" /><br>
@@ -119,7 +119,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220" height="170">
       <img width="84" height="82" alt="Bắn trứng" src="https://github.com/user-attachments/assets/fe9c3c04-4088-4d5f-93ca-0fab6262df8b" /><br>
-      <b>Trứng Nổ</b>
+      <b>Súng Trứng Nổ</b>
     </td>
     <td align="center" width="220" height="170">
       <img width="96" height="48" alt="Trứng nổ" src="https://github.com/user-attachments/assets/175e82c2-9e84-4131-b30f-7e4d8de34b95" /><br>
@@ -133,7 +133,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220" height="170">
       <img width="128" height="128" alt="Bắn tên lửa" src="https://github.com/user-attachments/assets/8068c798-931f-422d-8058-7d1218f2e8b1" /><br>
-      <b>Lông Vũ Tên Lửa</b>
+      <b>Súng Lông Vũ Tên Lửa</b>
     </td>
     <td align="center" width="220" height="170">
       <img width="96" height="48" alt="Tên lửa" src="https://github.com/user-attachments/assets/9b9119d7-ac26-4374-87f2-8f487713977f" /><br>
@@ -147,7 +147,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220" height="170">
       <img width="128" height="128" alt="súng bắn lá chanh" src="https://github.com/user-attachments/assets/ce32f172-f28a-4c44-ab47-fe148cea19fe" /><br>
-      <b>Lá Chanh</b>
+      <b>Súng Lá Chanh</b>
     </td>
     <td align="center" width="220" height="170">
       <img width="96" height="48" alt="Lá chanh" src="https://github.com/user-attachments/assets/5300e57a-6fcf-4cb5-bcb5-65caeeb552d5" /><br>
