@@ -1,73 +1,54 @@
-# Gà chiến: Hành trình dành lại trái tym
+# Gà Chiến: Hành Trình Giành Lại Trái Tim
 
-I. Tổng quan:
-1. Tóm tắt:
--Thể loại: bắn súng cuộn dọc 2D (shoot ’em up) kết hợp RPG nhẹ (cày EXP, nâng cấp).
-•Người chơi: 1 người, mọi lứa tuổi, phong cách hài hước dễ thương.
-•Mục tiêu: vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
-2. Cốt truyện:
-•Nhân vật: Coco (gà trống nhỏ, nhát nhưng gáy to), Mimi (cô vịt Coco thầm thương), Thiên Ưng (đại bàng thép, phản diện), Sư phụ Cựa Sắt (gà chọi huyền thoại, người hướng dẫn), Pi (gà con quản lý cửa hàng).
-<img width="64" height="64" alt="south" src="https://github.com/user-attachments/assets/8889d6a2-14f9-42c2-ad57-d6835fd4b9a5" />
+## I. Tổng quan
 
-•Khởi đầu: Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
-•Diễn biến: Gà trong nông trại bị tẩy não thành lính của Thiên Ưng → Coco đi qua nhiều vùng đất và lên cấp → gặp lại Mimi (bị lợi dụng, phải đánh Coco) → phát hiện Thiên Ưng chỉ muốn chiếm nông trại → trận cuối ở Tổ Đại Bàng, mục tiêu đổi thành “bảo vệ nông trại và cứu Mimi”.
-•3 kết thúc (tùy lựa chọn thoại và điểm Lòng Dũng Cảm): A – Tha thứ (cùng xây lại nông trại), B – Ra đi (mở cho phần 2), C – Trả thù (kết thúc xấu).
+### 1. Tóm tắt
+* **Thể loại:** Bắn súng cuộn dọc 2D (shoot ’em up) kết hợp RPG nhẹ (cày EXP, nâng cấp).
+* **Người chơi:** 1 người, mọi lứa tuổi, phong cách hài hước dễ thương.
+* **Mục tiêu:** Vượt 5 màn, hạ các boss, đánh bại kẻ cướp mất người mình yêu.
 
-I. Cấu trúc game:<br><br>
-<img width="1024" height="459" alt="image" src="https://github.com/user-attachments/assets/6eeb6ed9-8e08-4567-9192-fc9630001c8d" />
+### 2. Cốt truyện
+* **Nhân vật:** Coco (gà trống nhỏ, nhát nhưng gáy to), Mimi (cô vịt Coco thầm thương), Thiên Ưng (đại bàng thép, phản diện), Sư phụ Cựa Sắt (gà chọi huyền thoại, người hướng dẫn), Pi (gà con quản lý cửa hàng).
+* **Khởi đầu:** Ở lễ hội mùa gặt, Thiên Ưng xuất hiện và Mimi bỏ đi theo ông ta vì “Coco không bay được”. Coco quyết tâm luyện tập, cày cấp để mạnh hơn.
+* **Diễn biến:** Gà trong nông trại bị tẩy não thành lính của Thiên Ưng → Coco đi qua nhiều vùng đất và lên cấp → gặp lại Mimi (bị lợi dụng, phải đánh Coco) → phát hiện Thiên Ưng chỉ muốn chiếm nông trại → trận cuối ở Tổ Đại Bàng, mục tiêu đổi thành “bảo vệ nông trại và cứu Mimi”.
+* **3 kết thúc** (tùy lựa chọn thoại và điểm Lòng Dũng Cảm):
+  * **A – Tha thứ:** Cùng xây lại nông trại.
+  * **B – Ra đi:** Mở cho phần 2.
+  * **C – Trả thù:** Kết thúc xấu.
 
-II. Giao diện (interface):
-1. GameFrame:<br>
-   Tọa độ, kích thước màn hình game<br>
-   Chứa đối tượng gamePanel để vẽ màn hình game<br>
-2. GamePanel:<br>
-   Cập nhật (thông qua InputManager để thay đổi màn hình chơi game)<br>
-   Vẽ màn hình<br>
-3. InputManager:<br>
-   Quản lý tương tác giữa người dùng và game<br>
-link các phần trong giao diện: https://github.com/phamduynam142857/Ga-chien/tree/main/src/userinterface
+### 3. Lối chơi
+* **Điều khiển:** `WASD` / phím mũi tên để di chuyển, `Space` bắn, `Q` / `E` đổi vũ khí, `R` kỹ năng đặc biệt, `P` / `Esc` tạm dừng.
+* **Cơ chế:** Quái ra theo đợt, hết đợt thì tới boss; có thanh máu; giết quái nhận EXP, điểm, xu; hết màn vào cửa hàng của Pi để mua đồ, nâng cấp.
+* **Lên cấp:** Tối đa cấp 30, mỗi 3 cấp được 1 điểm kỹ năng. Cây kỹ năng 3 nhánh: **Cựa Sắt** (sát thương), **Cánh Gió** (tốc độ, né), **Trứng Vàng** (hỗ trợ).
 
-III. Quản lý đối tượng (objectmanager):<br><br>
-<img width="411" height="469" alt="image" src="https://github.com/user-attachments/assets/7bc7b7ca-4d9d-4769-90cf-9ecf13f6e527" />
+### 4. Các màn chơi
+Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng dần:
 
-1. Đối tượng chính:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Người chơi: Gà Coco<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Quái:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quái thường:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gà bị tẩy não (brainwashedChicken)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vịt lính (soldierDuck)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gà Robot (robotChicken)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lính ưng (eagle)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boss:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bác gà tây khổng lồ (boos1)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vịt đầu đàn (boss2)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vịt Mimi (boss3)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tướng ưng sấm (boss4)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thiên ưng (finalBoss)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Vũ khí:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hạt ngô (popcorn)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trứng nổ (bombEgg)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tia gáy (sonicBeam)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lông vũ tên lửa (rocketFeather)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chiêu cuối (Ultimate)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Vật phẩm:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thóc (paddy)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Khiên rơm (strawShield)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sâu đỏ (redWorm)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Xu, ngôi sao (coin, star)<br>
-2. Màn chơi:<br>
-Quản lý mỗi màn chơi sẽ có:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Giao diện<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Thời gian các đợt quái tấn công<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Boss<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Chế độ rơi vật phẩm<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Kết thúc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Điểm<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Kinh nghiệm<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Thưởng<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Chiến thắng<br>
-3. Cửa hàng:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Giao diện<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Vật phẩm<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Quản lý thanh toán<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Nâng cấp<br>
+| Màn | Tên | Boss | Điểm đặc biệt |
+| --- | --- | --- | --- |
+| 1 | Sân Nông Trại | Bác Gà Tây Khổng Lồ | Màn hướng dẫn |
+| 2 | Ao Sen | Vịt Đầu Đàn | Lá sen che đạn, nước làm chậm |
+| 3 | Thành Phố Trên Mây | Vịt Mimi (mini-boss) | Có đoạn thoại chọn lựa |
+| 4 | Bão Sấm | Tướng Ưng Sấm | Sét ngẫu nhiên, gió đẩy |
+| 5 | Tổ Đại Bàng | Thiên Ưng | Boss đổi chiêu theo lượng máu |
+
+### 5. Kẻ địch, vũ khí, vật phẩm
+* **Quái thường:** Gà bị tẩy não, Vịt lính, Quạ, Gà robot, Lính Ưng.
+* **Vũ khí:** Hạt Ngô (đạn thường vô hạn), Trứng Nổ (bom diện rộng), Tia Gáy (sóng âm xuyên), Lông Vũ Tên Lửa (tự dẫn), Lá Chanh.
+* **Vật phẩm:** Hạt thóc (hồi máu), Khiên Rơm, Sâu Đỏ (tăng tốc bắn), Xu Vàng, Ngôi sao (tăng cấp đạn).
+
+### 6. Tùy chọn trong game
+* **Độ khó:** Dễ / Thường / Khó.
+* **Chế độ:** Theo cốt truyện, có thêm màn Vô tận, Đấu Boss để thu thập xu, kinh nghiệm.
+* **Loại gà:** Một loại gà (gà Coco).
+
+## II. Các giao diện và màn chơi chính
+
+### 1. Menu trò chơi
+*(Thêm ảnh / mô tả giao diện menu tại đây)*
+
+### 2. Một số màn chơi
+*(Thêm ảnh / mô tả các màn chơi tại đây)*
+
+### 3. Giao diện chiến thắng và kết thúc game
+*(Thêm ảnh / mô tả màn hình chiến thắng và các kết thúc tại đây)*
