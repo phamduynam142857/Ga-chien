@@ -53,7 +53,7 @@
       <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Pi" />
     </td>
     <td align="center" width="260">
-      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Thiên Ưng" />
+      <img src="https://github.com/user-attachments/assets/c5e951ed-626c-4541-b484-f4f4eb46f35a" width="110" height="110" alt="Thiên Ưng" />
     </td>
   </tr>
   <tr>
