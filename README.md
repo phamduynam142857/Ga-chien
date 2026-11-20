@@ -92,7 +92,60 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
 | 5 | Tổ Đại Bàng | Thiên Ưng | Boss đổi chiêu theo lượng máu |
 
 ### 5. Kẻ địch, vũ khí, vật phẩm
-* **Quái thường:** Gà bị tẩy não, Vịt lính, Quạ, Gà robot, Lính Ưng.
+#### Quái thường
+
+<table>
+  <tr>
+    <th align="center" width="220">Quái thường</th>
+    <th align="center" width="180">Animation</th>
+    <th align="center" width="380">Mô tả & Đặc điểm</th>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Gà bị tẩy não</b><br>(<code>brainwashed_chicken</code>)</td>
+    <td align="center" width="180">
+      <img width="84" height="84" alt="brainwashed_chicken" src="https://github.com/user-attachments/assets/3d7a184d-7eba-4e21-b71b-2409c9de69af" />
+    </td>
+    <td valign="middle" width="380">
+      Gà trong nông trại bị Thiên Ưng tẩy não, chuyển động theo đợt tấn công của kẻ địch.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Vịt lính</b><br>(<code>soldier_duck</code>)</td>
+    <td align="center" width="180">
+      <img width="88" height="88" alt="Soldier_duck" src="https://github.com/user-attachments/assets/fbb9af47-e339-4343-88c8-18ac952aae98" />
+    </td>
+    <td valign="middle" width="380">
+      Quái binh đoàn dưới trướng Thiên Ưng, xuất hiện theo các đợt trong màn chơi.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Quạ</b><br>(<code>crow</code>)</td>
+    <td align="center" width="180">
+      <img width="84" height="84" alt="Crow" src="https://github.com/user-attachments/assets/aad55245-ee01-41b9-a58c-6436141f1d5a" />
+    </td>
+    <td valign="middle" width="380">
+      Quái bay cơ động, quấy rối và tấn công người chơi trên không.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Gà robot</b><br>(<code>robot_chicken</code>)</td>
+    <td align="center" width="180">
+      <img width="88" height="88" alt="Robot_chicken" src="https://github.com/user-attachments/assets/3a119f60-265b-4f0f-a76e-8e5a62c214ee" />
+    </td>
+    <td valign="middle" width="380">
+      Kẻ địch cơ khí/máy móc với độ bền và nhịp tấn công đặc trưng.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Lính Ưng</b><br>(<code>eagle</code>)</td>
+    <td align="center" width="180">
+      <img width="88" height="88" alt="Eagle" src="https://github.com/user-attachments/assets/36dfdc32-e23c-4e46-a6a9-d6ba3853ba99" />
+    </td>
+    <td valign="middle" width="380">
+      Lực lượng tinh nhuệ trên không của phe phản diện, độ khó tăng dần theo màn.
+    </td>
+  </tr>
+</table>
 
 #### Vũ khí & Đạn tương ứng
 
