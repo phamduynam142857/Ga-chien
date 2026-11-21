@@ -1,4 +1,3 @@
-<img width="84" height="84" alt="Idle_custom-front_view_cheerful_shopkeepe_south" src="https://github.com/user-attachments/assets/a819ee57-08a3-48d3-b1ed-99204497631b" />
 # Gà Chiến: Hành Trình Giành Lại Trái Tim
 
 ## I. Tổng quan
@@ -51,7 +50,7 @@
   </tr>
   <tr>
     <td align="center" width="260">
-      <img src="https://github.com/user-attachments/assets/62ceefb9-395c-4e89-9854-144d0fee4ffc" width="210" height="210" alt="Pi" />
+      <img src="https://github.com/user-attachments/assets/62ceefb9-395c-4e89-9854-144d0fee4ffc" width="160" height="160" alt="Pi" />
     </td>
     <td align="center" width="260">
       <img src="https://github.com/user-attachments/assets/c5e951ed-626c-4541-b484-f4f4eb46f35a" width="210" height="210" alt="Thiên Ưng" />
