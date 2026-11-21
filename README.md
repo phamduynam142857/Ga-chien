@@ -51,7 +51,7 @@
   </tr>
   <tr>
     <td align="center" width="260">
-      <img src="https://github.com/user-attachments/assets/62ceefb9-395c-4e89-9854-144d0fee4ffc" width="110" height="110" alt="Pi" />
+      <img src="https://github.com/user-attachments/assets/62ceefb9-395c-4e89-9854-144d0fee4ffc" width="210" height="210" alt="Pi" />
     </td>
     <td align="center" width="260">
       <img src="https://github.com/user-attachments/assets/c5e951ed-626c-4541-b484-f4f4eb46f35a" width="210" height="210" alt="Thiên Ưng" />
