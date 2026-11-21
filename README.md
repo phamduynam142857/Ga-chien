@@ -208,7 +208,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
     </td>
     <td valign="middle" width="340" height="170">
       <b>Vũ khí:</b> Vũ khí đặc trưng đậm chất dân gian.<br>
-      <b>Đạn:</b> <i>(Điền hiệu ứng đạn lá chanh của bạn tại đây)</i>
+      <b>Đạn:</b> <i>Đạn tốc độ cao, sát thương lớn, làm giảm tốc độ kẻ địch</i>
     </td>
   </tr>
 </table>
