@@ -21,7 +21,7 @@
       <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Coco" />
     </td>
     <td align="center" width="260">
-      <img src="https://github.com/user-attachments/assets/32664089-384d-4522-a8df-1cb5a49e0365" width="110" height="110" alt="Mimi" />
+      <img src="https://github.com/user-attachments/assets/3e9084fc-842f-4498-b337-20905743ec2b" width="110" height="110" alt="Mimi" />
     </td>
     <td align="center" width="260">
       <img src="https://github.com/user-attachments/assets/28eb7a5b-2d45-43f2-93b6-cc3a314d1927" width="210" height="210" alt="Sư phụ Cựa Sắt" />
