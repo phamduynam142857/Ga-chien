@@ -213,7 +213,6 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   </tr>
 </table>
 
-* **Vật phẩm:** Hạt thóc (hồi máu), Khiên Rơm, Sâu Đỏ (tăng tốc bắn), Xu , Ngôi sao (tăng cấp đạn).
 #### Vật phẩm
 
 <table>
