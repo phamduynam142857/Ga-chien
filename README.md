@@ -214,6 +214,60 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
 </table>
 
 * **Vật phẩm:** Hạt thóc (hồi máu), Khiên Rơm, Sâu Đỏ (tăng tốc bắn), Xu Vàng, Ngôi sao (tăng cấp đạn).
+#### Vật phẩm
+
+<table>
+  <tr>
+    <th align="center" width="220">Vật phẩm</th>
+    <th align="center" width="210">Animation</th>
+    <th align="center" width="350">Mô tả & Đặc điểm</th>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Hạt thóc</b><br>(<code>paddy</code>)</td>
+    <td align="center" width="210">
+      <img width="64" height="64" alt="paddy" src="https://github.com/user-attachments/assets/20ba80cc-36a1-4d39-9042-55af92ac8f77" />
+    </td>
+    <td valign="middle" width="350">
+      Vật phẩm hồi phục, giúp nhân vật Coco hồi lại một lượng máu (HP) khi nhặt.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Khiên Rơm</b><br>(<code>straw_shield</code>)</td>
+    <td align="center" width="210">
+      <img width="64" height="64" alt="straw_shield" src="https://github.com/user-attachments/assets/b0ec1327-6e53-4400-a306-c36d62496375" />
+    </td>
+    <td valign="middle" width="350">
+      Tạo lớp giáp bảo vệ quanh người chơi, giúp miễn nhiễm sát thương trong thời gian ngắn.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Sâu Đỏ</b><br>(<code>red_worm</code>)</td>
+    <td align="center" width="210">
+      <img width="64" height="64" alt="red_worm" src="https://github.com/user-attachments/assets/fb6014a0-0d39-4038-aacb-08361cbde2ca" />
+    </td>
+    <td valign="middle" width="350">
+      Vật phẩm hỗ trợ chiến đấu, tăng tốc độ bắn (giảm thời gian hồi giữa các phát đạn).
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Xu Vàng</b><br>(<code>coin</code>)</td>
+    <td align="center" width="210">
+      <img width="64" height="64" alt="coin" src="https://github.com/user-attachments/assets/e003ced7-3cd4-4b44-ab83-3856c3499427" />
+    </td>
+    <td valign="middle" width="350">
+      Dùng để tích lũy tiền mua vật phẩm và nâng cấp tại cửa hàng của Pi.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="220"><b>Ngôi Sao</b><br>(<code>star</code>)</td>
+    <td align="center" width="210">
+      <img width="64" height="64" alt="star" src="https://github.com/user-attachments/assets/2a252025-231e-42f9-980d-85611ea3e118" />
+    </td>
+    <td valign="middle" width="350">
+      <i>Cường hóa hỏa lực trực tiếp, nâng cấp đạn và gia tăng sức mạnh vũ khí đang dùng.</i>
+    </td>
+  </tr>
+</table>
 
 ### 6. Tùy chọn trong game
 * **Độ khó:** Dễ / Thường / Khó.
