@@ -268,7 +268,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
     </td>
   </tr>
 </table>
-"https://github.com/user-attachments/assets/b0ec1327-6e53-4400-a306-c36d62496375"
+
 ### 6. Tùy chọn trong game
 * **Độ khó:** Dễ / Thường / Khó.
 * **Chế độ:** Theo cốt truyện, có thêm màn Vô tận, Đấu Boss để thu thập xu, kinh nghiệm.
