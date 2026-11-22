@@ -213,7 +213,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   </tr>
 </table>
 
-* **Vật phẩm:** Hạt thóc (hồi máu), Khiên Rơm, Sâu Đỏ (tăng tốc bắn), Xu Vàng, Ngôi sao (tăng cấp đạn).
+* **Vật phẩm:** Hạt thóc (hồi máu), Khiên Rơm, Sâu Đỏ (tăng tốc bắn), Xu , Ngôi sao (tăng cấp đạn).
 #### Vật phẩm
 
 <table>
@@ -225,7 +225,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220"><b>Hạt thóc</b><br>(<code>paddy</code>)</td>
     <td align="center" width="210">
-      <img width="64" height="64" alt="paddy" src="https://github.com/user-attachments/assets/20ba80cc-36a1-4d39-9042-55af92ac8f77" />
+      <img width="64" height="64" alt="paddy" src="https://github.com/user-attachments/assets/b0ec1327-6e53-4400-a306-c36d62496375" />
     </td>
     <td valign="middle" width="350">
       Vật phẩm hồi phục, giúp nhân vật Coco hồi lại một lượng máu (HP) khi nhặt.
@@ -234,7 +234,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
   <tr>
     <td align="center" width="220"><b>Khiên Rơm</b><br>(<code>straw_shield</code>)</td>
     <td align="center" width="210">
-      <img width="64" height="64" alt="straw_shield" src="https://github.com/user-attachments/assets/b0ec1327-6e53-4400-a306-c36d62496375" />
+      <img width="64" height="64" alt="straw_shield" src="https://github.com/user-attachments/assets/20ba80cc-36a1-4d39-9042-55af92ac8f77" />
     </td>
     <td valign="middle" width="350">
       Tạo lớp giáp bảo vệ quanh người chơi, giúp miễn nhiễm sát thương trong thời gian ngắn.
@@ -250,7 +250,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
     </td>
   </tr>
   <tr>
-    <td align="center" width="220"><b>Xu Vàng</b><br>(<code>coin</code>)</td>
+    <td align="center" width="220"><b>Xu </b><br>(<code>coin</code>)</td>
     <td align="center" width="210">
       <img width="64" height="64" alt="coin" src="https://github.com/user-attachments/assets/e003ced7-3cd4-4b44-ab83-3856c3499427" />
     </td>
@@ -268,7 +268,7 @@ Mỗi màn gồm 3 đợt quái thường rồi đến boss, độ khó tăng d�
     </td>
   </tr>
 </table>
-
+"https://github.com/user-attachments/assets/b0ec1327-6e53-4400-a306-c36d62496375"
 ### 6. Tùy chọn trong game
 * **Độ khó:** Dễ / Thường / Khó.
 * **Chế độ:** Theo cốt truyện, có thêm màn Vô tận, Đấu Boss để thu thập xu, kinh nghiệm.
