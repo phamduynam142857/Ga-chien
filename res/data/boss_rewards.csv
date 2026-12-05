@@ -1,0 +1,6 @@
+boss_id,star,paddy,coin_items,red_worm,straw_shield,bonus_gold,note
+BOSS_TURKEY,1,1,4,0,1,0,
+BOSS_DUCK_CAPTAIN,1,1,6,1,0,0,
+BOSS_MIMI,1,2,8,0,1,0,
+BOSS_THUNDER_EAGLE,1,2,10,1,0,0,
+BOSS_SKY_EAGLE,1,3,15,1,1,50,"thêm 1 Thóc tại mốc 65% và 30% máu; Chu kỳ 3+ (Vô tận): +1 Thóc, xu x rewardMul"

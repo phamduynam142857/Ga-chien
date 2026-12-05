@@ -1,0 +1,8 @@
+# BẢN NHÁP: nhóm viết lại theo kịch bản chính thức.
+[PRE]
+||Ao Sen. Những chiếc lá lớn trôi lềnh bềnh, che khuất tầm bắn. Dưới mặt nước, bùn nhão níu chân kẻ nào bay thấp.
+Coco|portrait_coco|Nước ở đây nhầy nhụa, bay chậm hẳn đi...
+Sư phụ Cựa Sắt|portrait_master|Đừng bay chậm. Tránh những vùng nước đục, và nhớ lá sen chặn được cả đạn của con đấy.
+[POST]
+Vịt Đầu Đàn|portrait_master|Ta... đã làm gì thế này? Có một bóng đen trên mây... gọi tất cả bọn ta về...
+Sư phụ Cựa Sắt|portrait_master|Con xứng đáng rồi. Ta truyền cho con chiêu Quạ Sấm: nhấn R khi bị vây, sấm sẽ quét sạch mọi thứ quanh con.

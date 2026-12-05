@@ -1,0 +1,9 @@
+id,file,width,height,mode,scroll_y_per_frame,layer,note
+stage_1,backgrounds/stage_1.png,1000,600,static,0,0,San Nong Trai
+stage_2,backgrounds/stage_2.png,1000,600,static,0,0,Ao Sen
+stage_3,backgrounds/stage_3.png,1000,600,static,0,0,Thanh Pho Tren May
+stage_4,backgrounds/stage_4.png,1000,600,static,0,0,Bao Sam
+stage_5,backgrounds/stage_5.png,1000,600,static,0,0,To Dai Bang
+endless_bg,backgrounds/endless_bg.png,1000,704,loop_vertical,0.5,0,hang tren cung = hang duoi cung nen lap lien mach (da kiem tra)
+endless_clouds,backgrounds/endless_clouds.png,1000,1338,loop_vertical,1.2,1,lop may nen trong suot; cuon nhanh hon nen de tao chieu sau
+menu,backgrounds/menu.png,1615,974,cover,0,0,thu nho ve 1000x603 roi cat 3px; tam dung lam nen Loading va Shop (lam toi) cho den khi co nen rieng

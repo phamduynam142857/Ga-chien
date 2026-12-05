@@ -1,0 +1,33 @@
+id,file,frames,frame_w,frame_h,delay,loop,trim,target_w,target_h,filter,facing,note
+player,sprites/player/player.png,1,64,64,0,1,0,64,64,nearest,up,may bay nhin tu tren; 1 khung (chua co animation); hitbox hien tai 48x48
+player_shop,sprites/player/player_shop.png,4,64,64,10,1,1,116,116,nearest,,mo hinh Coco trong Shop (x2)
+pi,sprites/npc/pi.png,1,84,84,0,1,1,78,114,nearest,,Pi dung yen (x2)
+pi_talk,sprites/npc/pi_talk.png,9,84,84,8,0,1,102,114,nearest,,Pi chào: phát 1 lần rồi chuyển sang sprite pi đứng yên (x2)
+brainwashed_chicken,sprites/enemies/brainwashed_chicken.png,9,84,84,6,1,1,62,58,nearest,down,giu nguyen kich thuoc goc
+soldier_duck,sprites/enemies/soldier_duck.png,9,88,88,6,1,1,75,53,nearest,down,giu nguyen kich thuoc goc
+crow,sprites/enemies/crow.png,9,84,84,6,1,1,62,59,nearest,down,giu nguyen kich thuoc goc
+robot_chicken,sprites/enemies/robot_chicken.png,9,88,88,6,1,1,72,63,nearest,down,giu nguyen kich thuoc goc
+eagle,sprites/enemies/eagle.png,9,88,88,6,1,1,74,60,nearest,down,giu nguyen kich thuoc goc
+boss1_turkey,sprites/bosses/boss1_turkey.png,9,128,128,8,1,1,212,130,nearest,down,Ga Tay; phong x2
+boss2_duck_captain,sprites/bosses/boss2_duck_captain.png,9,96,67,8,1,1,188,132,nearest,down,Vit Dau Dan; phong x2; ban tach doi dung lai scale 0.6
+boss3_mimi,sprites/bosses/boss3_mimi.png,9,664,422,8,1,1,162,102,smooth,down,Mimi; anh goc rat lon (thu nho 1/4)
+boss4_thunder_eagle,sprites/bosses/boss4_thunder_eagle.png,10,360,250,8,1,1,174,109,smooth,down,Tuong Ung Sam; 10 khung; thu nho 1/2
+boss5_sky_eagle,sprites/bosses/boss5_sky_eagle.png,9,88,88,8,1,1,207,180,nearest,down,Thien Ung; phong x3
+coin,sprites/items/coin.png,9,48,48,6,1,1,20,20,smooth,,kich thuoc giu nhu code
+paddy,sprites/items/paddy.png,9,48,48,6,1,1,24,24,smooth,,kich thuoc giu nhu code
+red_worm,sprites/items/red_worm.png,9,48,48,6,1,1,24,24,smooth,,kich thuoc giu nhu code
+straw_shield,sprites/items/straw_shield.png,9,48,48,6,1,1,26,26,smooth,,kich thuoc giu nhu code
+star,sprites/items/star.png,9,48,48,6,1,1,28,28,smooth,,kich thuoc giu nhu code
+proj_popcorn,sprites/projectiles/proj_popcorn.png,12,64,64,3,1,1,20,20,smooth,,dan tron; dung chung cho dan quai (nhuom do) neu chua co anh rieng
+proj_lemon_leaf,sprites/projectiles/proj_lemon_leaf.png,8,64,32,4,1,1,34,11,smooth,right,quay theo huong bay
+proj_rocket_feather,sprites/projectiles/proj_rocket_feather.png,8,64,32,4,1,1,44,11,smooth,right,quay theo huong bay
+proj_bomb_egg,sprites/projectiles/proj_bomb_egg.png,8,64,32,4,1,1,38,12,smooth,right,quay theo huong bay
+gun_popcorn,sprites/weapons/gun_popcorn.png,1,128,128,0,1,1,33,44,smooth,up,
+gun_lemon_leaf,sprites/weapons/gun_lemon_leaf.png,1,128,128,0,1,1,36,37,smooth,up,
+gun_rocket_feather,sprites/weapons/gun_rocket_feather.png,11,128,128,6,1,1,24,44,smooth,up,
+gun_bomb_egg,sprites/weapons/gun_bomb_egg.png,1,42,41,0,1,1,36,35,smooth,left,anh goc huong sang trai -> xoay 90 do theo chieu kim dong ho khi nap; phong cach khac cac sung con lai
+portrait_coco,portraits/portrait_coco.png,1,160,160,0,1,0,160,160,nearest,,chân dung hội thoại: Coco (khung 1 của player_shop)
+portrait_pi,portraits/portrait_pi.png,1,160,160,0,1,0,160,160,nearest,,chân dung hội thoại: Pi
+portrait_master,portraits/portrait_master.png,1,160,160,0,1,0,160,160,nearest,,chân dung hội thoại: Sư phụ Cựa Sắt (khung 1 của Boss1)
+portrait_mimi,portraits/portrait_mimi.png,1,160,160,0,1,0,160,160,nearest,,chân dung hội thoại: Mimi (khung 1 của Boss3)
+portrait_thien_ung,portraits/portrait_thien_ung.png,1,160,160,0,1,0,160,160,nearest,,chân dung hội thoại: Thiên Ưng (khung 1 của Boss5)

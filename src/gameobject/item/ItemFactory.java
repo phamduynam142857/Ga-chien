@@ -1,69 +1,39 @@
 package gameobject.item;
 
-import java.util.EnumMap;
-import java.util.Map;
+import gameobject.type.ItemType;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
-/**
- * NƠI DUY NHẤT quyết định vật phẩm rơi (Factory). Mỗi loại quái có thể có bảng tỉ lệ riêng (DropTable).
- * Gọi khi quái chết (qua Enemy.dropItem()); trả về null nếu không rơi gì.
- */
-public class ItemFactory {
+/** Nhà máy tạo vật phẩm theo loại. Việc quyết định rơi gì, bao nhiêu nằm ở DropManager. */
+public final class ItemFactory {
 
-    private static final Random random = new Random();
-
-    /** Bảng tỉ lệ rơi: xác suất có rơi đồ (%) + trọng số của từng loại. */
-    public static class DropTable {
-        private final int dropChancePercent;
-        private final Map<ItemType, Integer> weights = new EnumMap<>(ItemType.class);
-
-        public DropTable(int dropChancePercent) {
-            this.dropChancePercent = dropChancePercent;
-        }
-
-        /** Thêm một loại với trọng số weight (trọng số càng lớn càng dễ rơi). Trả về chính nó để nối chuỗi. */
-        public DropTable add(ItemType type, int weight) {
-            weights.put(type, weight);
-            return this;
-        }
-    }
-
-    /** Bảng mặc định: 30% có rơi đồ; trong đó 40% xu, 25% thóc, 15% sâu đỏ, 12% khiên, 8% ngôi sao. */
-    public static final DropTable DEFAULT_TABLE = new DropTable(30)
-            .add(ItemType.COIN, 40)
-            .add(ItemType.PADDY, 25)
-            .add(ItemType.RED_WORM, 15)
-            .add(ItemType.STRAW_SHIELD, 12)
-            .add(ItemType.STAR, 8);
+    private static final Random RANDOM = new Random();
 
     private ItemFactory() { }
 
-    public static Item createRandom(float x, float y) {
-        return createRandom(x, y, DEFAULT_TABLE);
-    }
-
-    /** Tung xúc xắc theo bảng tỉ lệ. @return Item mới hoặc null nếu không rơi gì. */
-    public static Item createRandom(float x, float y, DropTable table) {
-        if (table.weights.isEmpty() || random.nextInt(100) >= table.dropChancePercent) return null;
-
-        int total = 0;
-        for (int w : table.weights.values()) total += w;
-        int roll = random.nextInt(total);
-        for (Map.Entry<ItemType, Integer> entry : table.weights.entrySet()) {
-            roll -= entry.getValue();
-            if (roll < 0) return create(entry.getKey(), x, y);
-        }
-        return null;
-    }
-
-    /** Tạo trực tiếp một loại vật phẩm tại tâm (x, y). */
-    public static Item create(ItemType type, float x, float y) {
+    public static Item create(ItemType type, float centerX, float centerY) {
         return switch (type) {
-            case COIN -> new Coin(x, y);
-            case PADDY -> new Paddy(x, y);
-            case RED_WORM -> new RedWorm(x, y);
-            case STRAW_SHIELD -> new StrawShield(x, y);
-            case STAR -> new Star(x, y);
+            case COIN -> new Coin(centerX, centerY);
+            case PADDY -> new Paddy(centerX, centerY);
+            case RED_WORM -> new RedWorm(centerX, centerY);
+            case STRAW_SHIELD -> new StrawShield(centerX, centerY);
+            case STAR -> new Star(centerX, centerY);
         };
+    }
+
+    /** Tạo count vật phẩm cùng loại, tỏa nhẹ quanh điểm (cx, cy) với bán kính spread để không chồng lên nhau. */
+    public static List<Item> createMany(ItemType type, float cx, float cy, int count, float spread) {
+        List<Item> out = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            if (count == 1) {
+                out.add(create(type, cx, cy));
+            } else {
+                double a = RANDOM.nextDouble() * Math.PI * 2;
+                double r = spread * Math.sqrt(RANDOM.nextDouble());
+                out.add(create(type, cx + (float) (Math.cos(a) * r), cy + (float) (Math.sin(a) * r)));
+            }
+        }
+        return out;
     }
 }

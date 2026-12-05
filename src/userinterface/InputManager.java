@@ -5,72 +5,92 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Giữ TRẠNG THÁI PHÍM cho game (không in ra console, không xử lý logic game).
- *  - Phím giữ (di chuyển): đọc bằng getMoveX() / getMoveY() mỗi frame.
- *  - Phím bấm một lần (kỹ năng, tạm dừng, xác nhận): đọc bằng consumeXxx(); đọc xong cờ tự tắt.
- *    Giữ phím không bị lặp lại nhờ lọc sự kiện auto-repeat của hệ điều hành.
- *
- * Điều khiển: WASD / mũi tên = di chuyển, Space = Tiếng Gáy Thần Sấm, P / Esc = tạm dừng, Enter = chơi lại.
- * Các hàm được gọi từ luồng giao diện (EDT) và đọc từ luồng game, nên dùng cấu trúc an toàn luồng.
+ * Trạng thái bàn phím và chuột. Sự kiện đến từ luồng giao diện (EDT), game đọc ở luồng vòng lặp
+ * nên dùng tập hợp an toàn đa luồng.
+ *  - phím GIỮ (di chuyển): isHeld, getMoveX/Y
+ *  - phím VỪA NHẤN một lần (Shift lướt, R, P/Esc, Enter): consumePressed; giữ phím không tính lặp
+ *  - chuột: vị trí, đang giữ, vừa nhấp (tính khi NHẢ chuột); consumeClick
+ * Cuối mỗi frame gọi endFrame() để xóa các cờ "vừa nhấn". Khi đổi màn hoặc mất focus gọi clear().
  */
 public class InputManager {
 
     private final Set<Integer> heldKeys = ConcurrentHashMap.newKeySet();
-    private volatile boolean skillPressed;
-    private volatile boolean pausePressed;
-    private volatile boolean confirmPressed;
+    private final Set<Integer> pressedKeys = ConcurrentHashMap.newKeySet();
+    private volatile int mouseX = -1;
+    private volatile int mouseY = -1;
+    private volatile boolean mouseDown = false;
+    private volatile boolean mouseClicked = false;
 
-    public void processKeyPressed(int keyCode) {
-        if (!heldKeys.add(keyCode)) return;      // bỏ qua auto-repeat
-        switch (keyCode) {
-            case KeyEvent.VK_SPACE -> skillPressed = true;
-            case KeyEvent.VK_P, KeyEvent.VK_ESCAPE -> pausePressed = true;
-            case KeyEvent.VK_ENTER -> confirmPressed = true;
-            default -> { }
-        }
+    // ===== SỰ KIỆN TỪ GamePanel =====
+
+    public void processKeyPressed(int code) {
+        if (heldKeys.add(code)) pressedKeys.add(code);   // bỏ qua lặp phím của hệ điều hành
     }
 
-    public void processKeyReleased(int keyCode) {
-        heldKeys.remove(keyCode);
+    public void processKeyReleased(int code) { heldKeys.remove(code); }
+
+    public void processMouseMoved(int x, int y) { mouseX = x; mouseY = y; }
+
+    public void processMousePressed(int x, int y) { mouseX = x; mouseY = y; mouseDown = true; }
+
+    public void processMouseReleased(int x, int y) {
+        mouseX = x; mouseY = y;
+        if (mouseDown) mouseClicked = true;
+        mouseDown = false;
     }
 
-    /** Quên hết phím đang giữ (khi cửa sổ mất focus). */
+    // ===== ĐỌC TRẠNG THÁI =====
+
+    public boolean isHeld(int code) { return heldKeys.contains(code); }
+
+    /** Trả true đúng một lần cho mỗi lần nhấn phím. */
+    public boolean consumePressed(int code) { return pressedKeys.remove(code); }
+
+    /** -1 (A / trái), +1 (D / phải), 0. */
+    public int getMoveX() {
+        int dx = 0;
+        if (isHeld(KeyEvent.VK_A) || isHeld(KeyEvent.VK_LEFT)) dx--;
+        if (isHeld(KeyEvent.VK_D) || isHeld(KeyEvent.VK_RIGHT)) dx++;
+        return dx;
+    }
+
+    /** -1 (W / lên), +1 (S / xuống), 0. */
+    public int getMoveY() {
+        int dy = 0;
+        if (isHeld(KeyEvent.VK_W) || isHeld(KeyEvent.VK_UP)) dy--;
+        if (isHeld(KeyEvent.VK_S) || isHeld(KeyEvent.VK_DOWN)) dy++;
+        return dy;
+    }
+
+    public int getMouseX() { return mouseX; }
+    public int getMouseY() { return mouseY; }
+    public boolean isMouseDown() { return mouseDown; }
+
+    /** Có phím nào vừa được nhấn trong frame này không (không tiêu thụ). */
+    public boolean anyKeyPressed() { return !pressedKeys.isEmpty(); }
+
+    /** Có cú nhấp chuột chưa xử lý không (không tiêu thụ). Dùng khi chưa biết cú nhấp có thuộc về mình không. */
+    public boolean peekClick() { return mouseClicked; }
+
+    /** Trả true đúng một lần cho mỗi cú nhấp chuột (đã nhả). */
+    public boolean consumeClick() {
+        boolean c = mouseClicked;
+        mouseClicked = false;
+        return c;
+    }
+
+    // ===== VÒNG ĐỜI =====
+
+    public void endFrame() {
+        pressedKeys.clear();
+        mouseClicked = false;
+    }
+
+    /** Xóa mọi trạng thái: gọi khi đổi màn, đóng overlay, mất focus, để cú bấm cũ không rơi trúng chỗ khác. */
     public void clear() {
         heldKeys.clear();
-        skillPressed = false;
-        pausePressed = false;
-        confirmPressed = false;
-    }
-
-    /** -1 = trái, 0 = đứng yên, 1 = phải. */
-    public int getMoveX() {
-        return axis(KeyEvent.VK_D, KeyEvent.VK_RIGHT) - axis(KeyEvent.VK_A, KeyEvent.VK_LEFT);
-    }
-
-    /** -1 = lên, 0 = đứng yên, 1 = xuống. */
-    public int getMoveY() {
-        return axis(KeyEvent.VK_S, KeyEvent.VK_DOWN) - axis(KeyEvent.VK_W, KeyEvent.VK_UP);
-    }
-
-    private int axis(int key1, int key2) {
-        return (heldKeys.contains(key1) || heldKeys.contains(key2)) ? 1 : 0;
-    }
-
-    public boolean consumeSkillPressed() {
-        boolean result = skillPressed;
-        skillPressed = false;
-        return result;
-    }
-
-    public boolean consumePausePressed() {
-        boolean result = pausePressed;
-        pausePressed = false;
-        return result;
-    }
-
-    public boolean consumeConfirmPressed() {
-        boolean result = confirmPressed;
-        confirmPressed = false;
-        return result;
+        pressedKeys.clear();
+        mouseDown = false;
+        mouseClicked = false;
     }
 }

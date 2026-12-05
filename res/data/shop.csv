@@ -1,0 +1,4 @@
+tab_id,label_vi,source,note
+WEAPONS,Vũ Khí,weapons.csv:price,mua vũ khí mới; nút [CHỌN] để mang vào màn (mỗi màn 1 vũ khí)
+UPGRADES,Nâng Cấp,weapons.csv:upgrade_cost_base x (cấp hiện tại + 1),nâng cấp vĩnh viễn tối đa 10 cấp mỗi vũ khí
+SKILLS,Cây Kỹ Năng,skills.csv,dùng điểm kỹ năng (không tốn xu); cùng màn hình với menu Pause

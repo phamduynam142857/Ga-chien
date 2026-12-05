@@ -1,0 +1,6 @@
+id,name_vi,sprite,size,fall_speed,value,effect,note
+COIN,Xu Vàng,coin,20,2.5,10,ADD_GOLD,cộng value xu x rewardMul
+PADDY,Hạt Thóc,paddy,24,2.0,20,HEAL,hồi 20 máu
+RED_WORM,Sâu Đỏ,red_worm,24,2.0,400,FIRE_RATE_BOOST,value = số frame; hồi tốc bắn x0.6; nhặt thêm khi đang có hiệu ứng chỉ làm mới thời gian
+STRAW_SHIELD,Khiên Rơm,straw_shield,26,2.0,300,SHIELD,value = số frame; chặn mọi sát thương; tối đa 1 khiên mỗi wave (Vô tận)
+STAR,Ngôi Sao,star,28,1.5,1,UPGRADE_WEAPON,"+1 cấp vũ khí trong màn (tối đa 5); khi đã tối đa: 50% +50 EXP, 50% quy đổi 5 xu x rewardMul"

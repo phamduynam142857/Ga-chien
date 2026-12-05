@@ -1,0 +1,19 @@
+boss_id,modes,phase,hp_from_pct,hp_to_pct,patterns,params_easy|normal|hard,note
+BOSS_TURKEY,BOTH,1,100,50,MOVE_HORIZONTAL;VOLLEY,volley=5|7|9,
+BOSS_TURKEY,STORY,2,50,0,MOVE_HORIZONTAL;VOLLEY,volley=5|7|9,Cốt truyện: không sinh quái hộ tống
+BOSS_TURKEY,BOSS_MODE,2,50,0,MOVE_HORIZONTAL;VOLLEY;SPAWN_ESCORT,volley=5|7|9;escort=2xG,Vô tận: đổi phase rơi 1 Thóc
+BOSS_DUCK_CAPTAIN,BOTH,0,100,100,SPAWN_FIRST_G,,"xuất hiện 1 Gà tẩy não, hạ xong boss mới vào"
+BOSS_DUCK_CAPTAIN,STORY,1,100,50,VOLLEY;LOTUS_RANDOM,volley=5|7|9;lotus_max=2,"Cốt truyện: ít lá sen, không sinh thêm Gà tẩy não"
+BOSS_DUCK_CAPTAIN,BOSS_MODE,1,100,50,VOLLEY;SPAWN_G_OCCASIONAL;LOTUS_RANDOM,volley=5|7|9,lá sen ngẫu nhiên chặn đạn
+BOSS_DUCK_CAPTAIN,BOTH,2,50,0,SPLIT_2_CAPTAIN,captain_hits=12|15|20;lotus_small,"2 captain nhỏ hơn, lá sen nhỏ hơn; Cốt truyện: hạ cả hai là thắng"
+BOSS_DUCK_CAPTAIN,BOSS_MODE,3,0,0,CHAIN_2_ROBOT,hits=8,"hạ 2 captain -> 2 Gà robot, bắn như thường"
+BOSS_DUCK_CAPTAIN,BOSS_MODE,4,0,0,CHAIN_2_SOLDIER_DUCK,hits=4,-> 2 Vịt lính
+BOSS_DUCK_CAPTAIN,BOSS_MODE,5,0,0,CHAIN_2_BRAINWASHED,hits=1,-> 2 Gà tẩy não; hạ hết là thắng
+BOSS_MIMI,BOTH,1,100,0,FAST_SHOT;VOLLEY_OCCASIONAL,volley=5|7|9;volley_interval_frames=240,Vô tận: phase 2 thêm 4Q
+BOSS_THUNDER_EAGLE,STORY,1,100,0,WIND_ZONE;LIGHTNING_COLUMN,telegraph_sec=2.0|1.5|1.0,Cốt truyện: không có dash ra khỏi màn
+BOSS_THUNDER_EAGLE,BOSS_MODE,1,100,0,WIND_ZONE;LIGHTNING_COLUMN;OFFSCREEN_DASH,telegraph_sec=2.0|1.5|1.0;dash_telegraph_sec=1.5|1.0|0.7,"gió hình chữ nhật có 2 nét đứt báo trước; dash từ phải sang trái, lúc dash không nhận sát thương"
+BOSS_SKY_EAGLE,BOTH,1,100,50,VOLLEY,volley=5|7|9,chiêu của Gà Tây
+BOSS_SKY_EAGLE,STORY,2,50,10,VOLLEY;DASH_PHASE,dash_count=2|3|4,Cốt truyện: dash ít hơn; Vô tận: gọi 4U khi sang phase này
+BOSS_SKY_EAGLE,BOSS_MODE,2,50,10,VOLLEY;DASH_PHASE,dash_count=4|5|6,dash như Tướng Ưng Sấm; xong dash quay lại chiêu cũ; Vô tận: gọi 4U
+BOSS_SKY_EAGLE,STORY,3,10,0,DAMAGE_ZONES;STATIONARY,zone_density=low|low|mid,boss đứng yên ở độ cao cố định; vùng chạm vào mất máu vài giây (dùng lớp lá sen)
+BOSS_SKY_EAGLE,BOSS_MODE,3,10,0,DAMAGE_ZONES;STATIONARY,zone_density=low|mid|high,"như trên, dày hơn theo độ khó"

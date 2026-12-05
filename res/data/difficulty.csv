@@ -1,0 +1,4 @@
+id,name_vi,enemy_hp_mult,enemy_damage_mult,enemy_speed_mult,reward_mult,telegraph_mult,note
+EASY,Dễ,0.8,0.75,0.9,1.0,1.3,"Boss dùng số hit riêng trong bosses.csv, không nhân enemy_hp_mult"
+NORMAL,Thường,1.0,1.0,1.0,1.0,1.0,
+HARD,Khó,1.25,1.25,1.1,1.25,0.8,telegraph_mult nhỏ hơn 1 = báo trước ngắn hơn

@@ -1,0 +1,4 @@
+stage_id,effect,active_during,spawn_interval_frames,max_concurrent,duration_frames,size_px,strength,telegraph_frames,note
+2,SLOW_ZONE,NORMAL_WAVES,360,2,480,120x120,player_speed_x0.6,60,"sinh ngẫu nhiên; cách nhau >= 200 px, không sinh trực tiếp lên người chơi (cách >= 150 px); không sinh lúc đánh boss"
+4,LIGHTNING_STRIKE,NORMAL_WAVES,240,2,12,40xH,damage=15,48,"sét dọc từ trên xuống, có vạch báo trước"
+4,WIND_ZONE,NORMAL_WAVES,480,1,240,W x 140,push_2.5px_per_frame,80,"đẩy người chơi theo hướng gió, có 2 nét đứt báo trước"

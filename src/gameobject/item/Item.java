@@ -1,68 +1,88 @@
 package gameobject.item;
 
+import animation.Animator;
+import animation.GameConfig;
 import gameobject.GameObject;
 import gameobject.Player;
-
+import gameobject.data.GameData;
+import gameobject.data.ItemDef;
+import gameobject.type.ItemType;
 import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.Rectangle;
 
 /**
- * VẬT PHẨM rơi ra từ quái. Rơi thẳng xuống, Player chạm vào thì nhặt và nhận hiệu ứng.
- * Mỗi loại tự viết applyEffect() riêng (đa hình).
+ * Lớp vật phẩm (abstract). Kích thước, tốc độ rơi, giá trị lấy từ items.csv (kích thước giữ nguyên như code gốc).
+ * Rơi thẳng xuống; bị HÚT về người chơi khi vào bán kính Hút Xu hoặc khi boss chết (Cốt truyện, Đấu Boss).
+ * Mỗi loại tự viết hiệu ứng riêng ở applyEffect() (đa hình).
  */
 public abstract class Item extends GameObject {
 
-    private static final Font LABEL_FONT = new Font("Arial", Font.BOLD, 12);
+    private static final float MAGNET_SPEED = 9f;
+    private static final int OFFSCREEN_MARGIN = 30;
 
     protected final ItemType type;
-    protected int value;                   // giá trị (máu hồi, vàng cộng, số frame buff, EXP...)
+    protected final int value;
     protected boolean isCollected = false;
-    protected Color color = Color.WHITE;   // hình dự phòng khi chưa có sprite
-    protected String label = "";           // ký tự in giữa item để dễ phân biệt
+    private boolean magnetized = false;
+    private GameObject magnetTarget;
 
-    protected Item(ItemType type, float x, float y, int width, int height, float speed, int value) {
-        super(x, y, width, height, speed);
+    /** (centerX, centerY) là tâm vật phẩm, thường là chỗ quái vừa chết. */
+    protected Item(ItemType type, float centerX, float centerY) {
+        super(0, 0, GameData.get().item(type).size(), GameData.get().item(type).size(),
+                GameData.get().item(type).fallSpeed());
+        ItemDef def = GameData.get().item(type);
         this.type = type;
-        this.value = value;
+        this.value = def.value();
+        this.x = centerX - width / 2f;
+        this.y = centerY - height / 2f;
+        this.animator = Animator.forSprite(def.sprite());
     }
 
-    /** Rơi thẳng xuống, ra khỏi màn hình thì hủy. */
     @Override
     public void update() {
         if (!isAlive) return;
-        y += speed;
         updateAnimation();
-        if (isOutOfScreen()) destroy();
+        if (magnetized && magnetTarget != null && magnetTarget.isAlive()) {
+            float dx = magnetTarget.getCenterX() - getCenterX();
+            float dy = magnetTarget.getCenterY() - getCenterY();
+            float dist = (float) Math.sqrt(dx * dx + dy * dy);
+            if (dist <= MAGNET_SPEED) {
+                x += dx;
+                y += dy;
+            } else {
+                x += dx / dist * MAGNET_SPEED;
+                y += dy / dist * MAGNET_SPEED;
+            }
+        } else {
+            y += speed;
+        }
+        // chỉ hủy khi rơi quá đáy hoặc xa hai bên (phía trên không tính vì vật phẩm có thể sinh sát mép trên)
+        if (y > GameConfig.SCREEN_HEIGHT || x + width < -OFFSCREEN_MARGIN || x > GameConfig.SCREEN_WIDTH + OFFSCREEN_MARGIN) {
+            destroy();
+        }
     }
 
     @Override
     public void render(Graphics g) {
-        if (!isAlive || drawSprite(g)) return;
-
-        g.setColor(color);
-        g.fillOval((int) x, (int) y, width, height);
-        g.setColor(Color.BLACK);
-        g.drawOval((int) x, (int) y, width, height);
-
-        if (!label.isEmpty()) {
-            g.setFont(LABEL_FONT);
-            FontMetrics fm = g.getFontMetrics();
-            int tx = (int) x + (width - fm.stringWidth(label)) / 2;
-            int ty = (int) y + (height + fm.getAscent() - fm.getDescent()) / 2;
-            g.drawString(label, tx, ty);
+        if (!isAlive) return;
+        if (!drawSprite(g)) {
+            g.setColor(Color.YELLOW);
+            g.fillOval(Math.round(x), Math.round(y), width, height);
         }
     }
 
-    /** Hiệu ứng lên người chơi khi nhặt. */
+    /** Mỗi loại vật phẩm tự viết hiệu ứng lên người chơi. */
     public abstract void applyEffect(Player player);
 
+    /** Nhặt khi chạm vào thân máy bay (dùng toàn bộ khung hình, rộng hơn vùng trúng đạn cho dễ nhặt). */
     public boolean checkPlayerCollision(Player player) {
-        return isAlive && !isCollected && intersects(player);
+        if (!isAlive || isCollected) return false;
+        Rectangle body = new Rectangle(Math.round(player.getX()), Math.round(player.getY()), player.getWidth(), player.getHeight());
+        return getBounds().intersects(body);
     }
 
-    /** Nhặt item: áp hiệu ứng một lần rồi hủy. */
+    /** Nhặt vật phẩm: áp hiệu ứng đúng một lần rồi hủy. */
     public void collect(Player player) {
         if (isCollected) return;
         isCollected = true;
@@ -70,6 +90,13 @@ public abstract class Item extends GameObject {
         destroy();
     }
 
+    /** Bắt đầu bay về phía target (Hút Xu, sau khi hạ boss). */
+    public void attractTo(GameObject target) {
+        this.magnetized = true;
+        this.magnetTarget = target;
+    }
+
+    public boolean isMagnetized() { return magnetized; }
     public ItemType getType() { return type; }
     public int getValue() { return value; }
     public boolean isCollected() { return isCollected; }

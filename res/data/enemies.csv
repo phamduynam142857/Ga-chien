@@ -1,0 +1,6 @@
+id,name_vi,sprite,hp,contact_damage,reward_exp,reward_score,speed,attack_cooldown_frames,fire_pattern,bullet_count,bullet_damage,bullet_speed,show_health_bar,note
+BRAINWASHED_CHICKEN,Gà Bị Tẩy Não,brainwashed_chicken,25,10,10,100,2.0,0,NONE,0,0,0,0,"rơi xuống + lượn sin, biên độ 35, tần số 0.05"
+SOLDIER_DUCK,Vịt Lính,soldier_duck,50,15,20,200,1.8,120,AIMED,1,8,4.0,0,"zigzag, chạm mép thì hạ 20 px"
+CROW,Quạ,crow,20,12,15,150,4.0,0,NONE,0,0,0,0,nhắm người chơi rồi lao thẳng (chỉ số khung trong UML)
+ROBOT_CHICKEN,Gà Robot,robot_chicken,100,20,40,400,1.5,90,FAN,2,8,4.5,1,dừng ở y=80 rồi tuần tra ngang
+EAGLE,Lính Ưng,eagle,35,20,30,300,4.0,100,FAN,3,8,5.0,0,bay vòng cung nối tiếp (bán kính 140x100)

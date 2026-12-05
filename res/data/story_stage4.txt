@@ -1,0 +1,8 @@
+# BẢN NHÁP: nhóm viết lại theo kịch bản chính thức.
+[PRE]
+||Bão Sấm. Sét xé toạc bầu trời, gió dữ đẩy mọi thứ về một phía.
+Mimi|portrait_mimi|Anh cẩn thận! Tướng Ưng Sấm là cánh tay phải của Thiên Ưng. Sét ở đây không báo trước lâu đâu!
+Coco|portrait_coco|Em ở lại chỗ an toàn nhé. Anh sẽ quay lại.
+[POST]
+Pi|portrait_pi|Anh Coco! Em nghe nói Tổ Đại Bàng ở ngay phía trước. Anh nhớ mua đồ ở tiệm em trước khi lên đường nhé!
+Sư phụ Cựa Sắt|portrait_master|Trận cuối cùng rồi, nhóc. Mục tiêu bây giờ không chỉ là Mimi, mà là cả nông trại.

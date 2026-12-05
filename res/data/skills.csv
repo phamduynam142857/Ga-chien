@@ -1,0 +1,10 @@
+id,branch,name_vi,row,col,max_rank,description_vi,effect_per_rank,note
+POWER_PIERCE,IRON_SPUR,Đạn Xuyên,1,1,1,Hạt ngô xuyên qua 2 kẻ địch,pierce_count=2,"áp cho mọi vũ khí NORMAL/HOMING, không áp cho Trứng Nổ"
+POWER_EXPLODE,IRON_SPUR,Đạn Nổ,2,1,1,Hạt ngô nổ nhỏ khi trúng,blast_radius=40;blast_damage_ratio=0.5,áp cho mọi vũ khí NORMAL/HOMING
+POWER_CRIT,IRON_SPUR,Chí Mạng,3,1,3,+10% tỉ lệ gây sát thương x2 mỗi cấp,crit_chance_pct=10;crit_multiplier=2,
+WIND_DASH,WIND_WING,Lướt Nhanh,1,2,1,"Shift: lướt bất tử 0,2 giây",dash_distance=120;invincible_frames=16;cooldown_frames=160,cần thêm phím Shift vào InputManager
+WIND_FIRERATE,WIND_WING,Tốc Bắn,2,2,3,+10% tốc độ bắn mỗi cấp,fire_rate_bonus_pct=10,cooldown = gốc / (1 + 0.1 x cấp)
+WIND_DODGE,WIND_WING,Né Đạn,3,2,3,+8% tỉ lệ né đòn mỗi cấp,dodge_chance_pct=8,né cả đạn lẫn va chạm
+GOLD_REGEN,GOLDEN_EGG,Hồi Máu,1,3,3,Tự hồi máu chậm theo thời gian,heal_amount=1;heal_interval_frames=320|240|160,"giá trị theo từng cấp, ngăn cách bởi |"
+GOLD_SHIELD,GOLDEN_EGG,Khiên,2,3,1,Tự tạo khiên 3 giây định kỳ,shield_frames=240;interval_frames=1600,
+GOLD_MAGNET,GOLDEN_EGG,Hút Xu,3,3,3,Hút xu và vật phẩm từ xa hơn,magnet_radius=60|100|140,giá trị theo từng cấp

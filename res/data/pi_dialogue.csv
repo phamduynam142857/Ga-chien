@@ -1,0 +1,8 @@
+key,animation,text_vi
+greet,"pi_talk (phát 1 lần, xong chuyển sang pi)",Chào Coco! Hôm nay em muốn mua gì nào?
+buy_ok,pi,Cảm ơn nhé! Cứ dùng cho thật mạnh vào!
+upgrade_ok,pi,Xong rồi! Nghe tiếng nó gáy chưa?
+not_enough,pi,"Ôi, chưa đủ xu rồi. Đi đánh thêm vài con nữa nha!"
+max_level,pi,"Món này đã mạnh hết cỡ rồi, không nâng được nữa đâu."
+owned,pi,Em có món này rồi mà!
+bye,pi,"Cố lên Coco, nhớ quay lại nha!"

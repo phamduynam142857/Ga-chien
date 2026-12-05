@@ -1,0 +1,16 @@
+enemy_id,item_id,chance_pct,count,note
+BRAINWASHED_CHICKEN,COIN,50,1,
+BRAINWASHED_CHICKEN,PADDY,30,1,
+BRAINWASHED_CHICKEN,STAR,5,1,Sao rải đều theo màn để vũ khí lên dần trong màn (tối đa 5 cấp)
+SOLDIER_DUCK,COIN,40,3,
+SOLDIER_DUCK,PADDY,20,1,
+SOLDIER_DUCK,STAR,10,1,Sao rải đều theo màn để vũ khí lên dần trong màn (tối đa 5 cấp)
+CROW,COIN,40,2,đề xuất (tài liệu chưa có bảng cho Quạ)
+CROW,PADDY,20,1,đề xuất
+CROW,STAR,10,1,Sao rải đều theo màn để vũ khí lên dần trong màn (tối đa 5 cấp)
+ROBOT_CHICKEN,COIN,70,4,"""nhiều xu"" trong tài liệu"
+ROBOT_CHICKEN,STRAW_SHIELD,30,1,
+ROBOT_CHICKEN,RED_WORM,25,1,
+ROBOT_CHICKEN,STAR,20,1,Sao rải đều theo màn để vũ khí lên dần trong màn (tối đa 5 cấp)
+EAGLE,COIN,40,4,
+EAGLE,STAR,20,1,Sao rải đều theo màn để vũ khí lên dần trong màn (tối đa 5 cấp)

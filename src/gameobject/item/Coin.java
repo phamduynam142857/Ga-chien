@@ -1,21 +1,15 @@
 package gameobject.item;
 
 import gameobject.Player;
+import gameobject.type.ItemType;
 
-import java.awt.Color;
-
-/** Xu vàng: +10 vàng. */
+/** XU VÀNG: cộng xu = giá trị x hệ số thưởng của ván (lần chơi lại, độ khó, chu kỳ Vô tận). Ít nhất 1 xu. */
 public class Coin extends Item {
-    private static final int SIZE = 20;
 
-    public Coin(float centerX, float centerY) {
-        super(ItemType.COIN, centerX - SIZE / 2f, centerY - SIZE / 2f, SIZE, SIZE, 2.5f, 10);
-        this.color = Color.YELLOW;
-        this.label = "$";
-    }
+    public Coin(float centerX, float centerY) { super(ItemType.COIN, centerX, centerY); }
 
     @Override
     public void applyEffect(Player player) {
-        player.addGold(value);                 // +10 xu
+        player.addGold(Math.max(1, Math.round(value * player.getRewardMultiplier())));
     }
 }
