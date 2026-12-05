@@ -1,0 +1,6 @@
+stage_id,name_vi,background,wave1,wave2,wave3,boss_id,dialogue_file,special,enemy_hp_mult,enemy_damage_mult,note
+1,Sân Nông Trại,stage_1,6G,8G,6G+4V,BOSS_TURKEY,story_stage1.txt,màn hướng dẫn,1.0,1.0,G=Gà tẩy não V=Vịt lính Q=Quạ R=Gà robot U=Lính ưng
+2,Ao Sen,stage_2,4G+4V,6V,4V+4Q,BOSS_DUCK_CAPTAIN,story_stage2.txt,SLOW_ZONE (xem stage_effects.csv); lá sen che đạn do boss tạo,1.0,1.0,boss ra sau khi hạ 1 Gà tẩy não
+3,Thành Phố Trên Mây,stage_3,4V+4Q,6Q+2R,4V+4Q+2R,BOSS_MIMI,story_stage3.txt,đoạn thoại có lựa chọn (điểm Lòng Dũng Cảm),0.9,0.8,
+4,Bão Sấm,stage_4,6Q+4U,4R+4U,4Q+4R+4U,BOSS_THUNDER_EAGLE,story_stage4.txt,LIGHTNING_STRIKE + WIND_ZONE (xem stage_effects.csv),1.25,1.3,
+5,Tổ Đại Bàng,stage_5,6U+2R,8U+4R,6U+6R,BOSS_SKY_EAGLE,story_stage5.txt,boss đổi chiêu theo lượng máu,1.0,1.0,mục tiêu cuối: bảo vệ nông trại và cứu Mimi

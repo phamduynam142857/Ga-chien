@@ -1,0 +1,14 @@
+# BẢN NHÁP: nhóm viết lại theo kịch bản chính thức.
+# Mỗi đoạn là các trang lời kết của một kết thúc; EndingScreen hiện lần lượt từng trang rồi tấm biển tên kết thúc.
+[FORGIVE]
+||Coco hạ cánh xuống nông trại ngày hôm đó, không phải với chiến thắng, mà với bàn tay chìa ra.
+||Thiên Ưng cúi đầu. Đôi cánh thép dựng lên hàng rào mới, và những chú gà từng bị tẩy não lần lượt trở về.
+||Mimi cười, mùa gặt năm sau lại rộn ràng như chưa từng có cơn bão nào.
+[LEAVE]
+||Coco đặt Mimi xuống sân nông trại an toàn, rồi quay lưng đi.
+||Phía chân trời có những vùng đất chưa ai bay tới. Cựa sắt vẫn còn đó, và hành trình vẫn chưa dừng.
+||Nông trại được bảo vệ, nhưng một câu hỏi vẫn còn lơ lửng trên bầu trời... Hẹn gặp lại ở phần sau.
+[REVENGE]
+||Tiếng sấm cuối cùng dội xuống Tổ Đại Bàng. Thiên Ưng không bao giờ cất cánh trở lại.
+||Mimi nhìn Coco, rất lâu, và không nói gì. Nông trại yên bình, nhưng nụ cười ngày xưa đã tắt.
+||Có những trận thắng để lại nhiều mất mát hơn cả trận thua.

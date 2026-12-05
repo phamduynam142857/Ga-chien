@@ -1,0 +1,5 @@
+id,name_vi,damage,fire_rate_frames,projectile_speed,player_only,upgrade_damage,upgrade_rate_factor,price,upgrade_cost_base,behavior,blast_radius,homing_turn_deg,gun_sprite,projectile_sprite,note
+POPCORN,Hạt Ngô,10,20,10,0,1,0.95,0,40,NORMAL,0,0,gun_popcorn,proj_popcorn,"có sẵn từ đầu; mốc so sánh: 40 sát thương/giây, cấp 10 đạt 134 (x3,3)"
+BOMB_EGG,Trứng Nổ,48,56,8,0,5,0.96,400,100,EXPLOSIVE,100,0,gun_bomb_egg,proj_bomb_egg,nổ diện rộng: một mục tiêu yếu hơn Hạt Ngô cùng cấp nhưng quét cả cụm quái trong bán kính
+ROCKET_FEATHER,Lông Vũ Tên Lửa,12,30,9,0,2,0.97,900,140,HOMING,0,3,gun_rocket_feather,proj_rocket_feather,"tự bẻ lái về quái gần nhất nên gần như không trượt; bắn nhanh, sát thương vừa"
+LEMON_LEAF,Lá Chanh,12,9,14,1,2,0.98,2000,250,NORMAL,0,0,gun_lemon_leaf,proj_lemon_leaf,"mạnh nhất, chỉ người chơi dùng: loạt đạn dày, sát thương cao nhất ở mọi cấp"

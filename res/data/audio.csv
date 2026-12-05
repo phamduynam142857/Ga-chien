@@ -1,0 +1,33 @@
+id,category,file,gain,note
+boss_die,SFX,sfx/boss_die.wav,1.0,boss bị hạ
+boss_phase,SFX,sfx/boss_phase.wav,1.0,boss đổi giai đoạn
+boss_warning,SFX,sfx/boss_warning.wav,1.0,còi báo boss
+coin,SFX,sfx/coin.wav,0.8,nhặt xu
+dash,SFX,sfx/dash.wav,1.0,Lướt Nhanh
+dialogue,SFX,sfx/dialogue.wav,0.7,sang dòng hội thoại
+ending_chime,SFX,sfx/ending_chime.wav,1.0,tấm biển kết thúc
+enemy_die,SFX,sfx/enemy_die.wav,0.8,quái nổ tung
+heal,SFX,sfx/heal.wav,1.0,nhặt Hạt Thóc (hồi máu)
+level_up,SFX,sfx/level_up.wav,1.0,lên cấp
+lose,SFX,sfx/lose.wav,1.0,thua
+player_die,SFX,sfx/player_die.wav,1.0,Coco hết máu
+player_hit,SFX,sfx/player_hit.wav,1.0,Coco trúng đòn
+powerup,SFX,sfx/powerup.wav,1.0,nhặt Sâu Đỏ
+shield,SFX,sfx/shield.wav,1.0,nhặt Khiên Rơm
+shoot_bomb,SFX,sfx/shoot_bomb.wav,0.7,tiếng bắn Trứng Nổ
+shoot_lemon,SFX,sfx/shoot_lemon.wav,0.4,tiếng bắn Lá Chanh
+shoot_normal,SFX,sfx/shoot_normal.wav,0.5,tiếng bắn Hạt Ngô
+shoot_rocket,SFX,sfx/shoot_rocket.wav,0.6,tiếng bắn Lông Vũ Tên Lửa
+star,SFX,sfx/star.wav,1.0,nhặt Ngôi Sao
+thunder,SFX,sfx/thunder.wav,1.0,Quạ Sấm
+ui_back,SFX,sfx/ui_back.wav,1.0,quay lại
+ui_buy,SFX,sfx/ui_buy.wav,1.0,mua thành công
+ui_click,SFX,sfx/ui_click.wav,1.0,bấm nút
+ui_deny,SFX,sfx/ui_deny.wav,1.0,không đủ xu
+ui_move,SFX,sfx/ui_move.wav,0.6,đổi lựa chọn trong menu
+win,SFX,sfx/win.wav,1.0,thắng màn
+music_menu,MUSIC,music/music_menu.wav,1.0,Menu, Tùy chọn, chọn màn, Hướng dẫn, hội thoại
+music_battle,MUSIC,music/music_battle.wav,1.0,đang chơi (wave thường)
+music_boss,MUSIC,music/music_boss.wav,1.0,đang chơi (boss)
+music_shop,MUSIC,music/music_shop.wav,1.0,Cửa hàng
+music_ending,MUSIC,music/music_ending.wav,1.0,màn Kết thúc

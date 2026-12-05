@@ -1,67 +1,48 @@
 package gameobject;
 
+import java.awt.Graphics2D;
+
 /**
- * KỸ NĂNG ĐẶC BIỆT của người chơi (trừu tượng), kích hoạt bằng phím Space.
- * Quản lý hồi chiêu theo frame; lớp con (ví dụ ThunderCrow) viết hiệu ứng riêng (đa hình).
- * Player giữ một SpecialSkill; muốn thêm kỹ năng khác chỉ cần viết lớp con mới.
- *
- * Hồi chiêu tính TỪ LÚC KÍCH HOẠT (thời gian hiệu ứng nằm trong thời gian hồi chiêu).
+ * CHIÊU CUỐI của người chơi (phím R), có thời gian hồi tính bằng frame. Người chơi giữ tối đa một chiêu cuối;
+ * hiện chỉ có ThunderCrow (Quạ Sấm). Lớp con cho biết khi nào đang "tác dụng" và cách vẽ.
  */
-public abstract class SpecialSkill extends GameObject {
+public abstract class SpecialSkill {
 
-    private final String name;
     private final int cooldownFrames;
-    private int cooldownTimer = 0;     // 0 = sẵn sàng
-    private boolean active = false;    // đang chạy hiệu ứng
+    private int cooldownTimer = 0;
 
-    /** Chủ sở hữu (Player), được gán khi kích hoạt. */
-    protected GameObject owner;
+    protected SpecialSkill(int cooldownFrames) { this.cooldownFrames = Math.max(1, cooldownFrames); }
 
-    protected SpecialSkill(String name, int cooldownFrames) {
-        super(0, 0, 0, 0, 0);
-        this.name = name;
-        this.cooldownFrames = cooldownFrames;
-    }
-
-    /**
-     * Kích hoạt kỹ năng nếu đã hồi xong.
-     * @return true nếu kích hoạt được
-     */
-    public boolean activate(GameObject owner) {
+    /** Dùng chiêu nếu đã hồi xong và không đang tác dụng. @return true nếu dùng được */
+    public boolean tryActivate(Player owner) {
         if (!isReady()) return false;
-        this.owner = owner;
-        this.cooldownTimer = cooldownFrames;
-        this.active = true;
-        onActivate();
+        cooldownTimer = cooldownFrames;
+        onActivate(owner);
         return true;
     }
 
-    /** Khởi tạo hiệu ứng khi vừa kích hoạt. */
-    protected abstract void onActivate();
-
-    /** Cập nhật hiệu ứng mỗi frame khi đang active. */
-    protected abstract void onUpdate();
-
-    @Override
+    /** Gọi mỗi frame (Player.update). */
     public final void update() {
         if (cooldownTimer > 0) cooldownTimer--;
-        if (active) onUpdate();
-        updateAnimation();
+        onUpdate();
     }
 
-    /** Lớp con gọi khi hiệu ứng kết thúc. */
-    protected void finish() {
-        active = false;
-    }
+    public boolean isReady() { return cooldownTimer <= 0 && !isActive(); }
 
-    public boolean isReady() { return cooldownTimer <= 0; }
-    public boolean isActive() { return active; }
-    public String getName() { return name; }
+    /** 0..1: tiến độ hồi chiêu (1 = sẵn sàng dùng). */
+    public float getReadyRatio() { return 1f - Math.min(1f, cooldownTimer / (float) cooldownFrames); }
+
+    public int getCooldownFramesLeft() { return cooldownTimer; }
+
     public int getCooldownFrames() { return cooldownFrames; }
-    public int getCooldownTimer() { return cooldownTimer; }
 
-    /** Tỉ lệ hồi chiêu còn lại: 1 = vừa dùng xong, 0 = sẵn sàng (cho thanh hồi chiêu trên HUD). */
-    public float getCooldownRatio() {
-        return cooldownFrames <= 0 ? 0f : (float) cooldownTimer / cooldownFrames;
-    }
+    public abstract String getName();
+
+    public abstract boolean isActive();
+
+    protected abstract void onActivate(Player owner);
+
+    protected void onUpdate() { }
+
+    public abstract void render(Graphics2D g);
 }

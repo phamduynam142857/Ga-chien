@@ -1,172 +1,197 @@
 package gameobject.enemy;
 
+import animation.Animator;
+import animation.GameConfig;
+import animation.SpriteCatalog;
 import gameobject.Character;
 import gameobject.GameObject;
 import gameobject.Projectile;
 import gameobject.Weapon;
-import gameobject.item.Item;
-import gameobject.item.ItemFactory;
-
+import gameobject.data.EnemyDef;
+import gameobject.data.GameData;
+import gameobject.data.StatScale;
+import gameobject.type.EnemyType;
+import gameobject.type.FirePattern;
 import java.awt.Color;
 import java.awt.Graphics;
-import java.util.Collections;
+import java.awt.Rectangle;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
- * LỚP QUÁI CHUNG (abstract). Kế thừa Character (có hp, takeDamage, heal).
+ * LỚP QUÁI CHUNG (abstract). Mọi chỉ số lấy từ enemies.csv qua EnemyDef, đã nhân hệ số độ khó/chu kỳ (StatScale)
+ * lúc sinh ra nên khi va chạm không phải nhân lại.
  *
- * update() và render() là KHUÔN MẪU (template method), lớp con KHÔNG ghi đè mà chỉ viết:
- *   - move():            quỹ đạo di chuyển riêng (Strategy theo kịch bản)
- *   - drawPlaceholder(): hình dự phòng khi chưa có sprite (tùy chọn)
- *   - setWeapon(...):    vũ khí quái (nếu quái biết bắn); hồi chiêu nằm trong Weapon
- *   - dropTable:         bảng tỉ lệ rơi đồ riêng (tùy chọn)
+ * update() là TEMPLATE: cập nhật animation, đếm hồi va chạm, gọi move() (quỹ đạo riêng của từng loại quái),
+ * cho vũ khí quái tự bắn (chỉ khi quái đã lọt vào màn hình), rồi hủy nếu bay khỏi đáy màn hình.
+ * Lớp con chỉ cần viết move() (và drawPlaceholder() nếu muốn hình tạm riêng).
  *
- * Phần thưởng (EXP, vàng, điểm, vật phẩm) do CollisionManager cộng cho Player khi quái chết (claimReward()).
+ * Rơi đồ KHÔNG nằm ở đây: quái chết thì CollisionManager phát sự kiện ENEMY_KILLED, DropManager quyết định rơi gì.
  */
 public abstract class Enemy extends Character {
 
-    /** Sau mỗi lần va chạm Player, quái phải chờ chừng này frame mới va chạm tiếp (tránh trừ máu mỗi frame). */
-    public static final int CONTACT_COOLDOWN_FRAMES = 40;
+    /** Vùng va chạm bằng 80% kích thước hiển thị (cánh và viền ảnh không tính). */
+    protected static final float HITBOX_RATIO = 0.8f;
+    private static final int OFFSCREEN_MARGIN = 60;
+    private static final Random RANDOM = new Random();
 
-    private final int damage;       // sát thương gây ra khi va chạm Player
+    private final EnemyType type;
+    private final int damage;
     private final int rewardExp;
-    private final int rewardGold;
-
-    private Weapon weapon;          // null = quái không bắn
-    private GameObject target;      // mục tiêu để nhắm (thường là Player)
+    private final int rewardScore;
+    private Weapon weapon;
+    private GameObject target;
     private int contactTimer = 0;
     private boolean rewardClaimed = false;
+    protected boolean showHealthBar;
 
-    protected boolean showHealthBar = false;                       // boss / quái trâu đặt true
-    protected ItemFactory.DropTable dropTable = ItemFactory.DEFAULT_TABLE;
-
-    protected Enemy(float x, float y, int width, int height, float speed,
-                    int hp, int damage, int rewardExp, int rewardGold) {
-        super(x, y, width, height, speed, hp);
-        this.damage = damage;
-        this.rewardExp = rewardExp;
-        this.rewardGold = rewardGold;
+    protected Enemy(EnemyType type, float x, float y, StatScale scale) {
+        super(x, y, spriteWidth(type), spriteHeight(type),
+                GameData.get().enemy(type).speed() * scale.speedMult,
+                Math.max(1, Math.round(GameData.get().enemy(type).hp() * scale.hpMult)));
+        EnemyDef def = GameData.get().enemy(type);
+        this.type = type;
+        this.damage = Math.round(def.contactDamage() * scale.damageMult);
+        this.rewardExp = def.rewardExp();
+        this.rewardScore = def.rewardScore();
+        this.showHealthBar = def.showHealthBar();
+        this.animator = Animator.forSprite(def.sprite()).randomizePhase(RANDOM);
+        if (def.firePattern() != FirePattern.NONE) {
+            this.weapon = Weapon.createEnemyWeapon(Math.round(def.bulletDamage() * scale.damageMult),
+                    def.bulletSpeed(), def.attackCooldownFrames(), def.firePattern(), def.bulletCount());
+        }
     }
 
-    // ===== KHUÔN MẪU =====
+    /**
+     * Constructor cho BOSS (không thuộc 5 loại quái thường): máu, sát thương va chạm, sprite do lớp Boss tự tính
+     * theo bosses.csv và độ khó. type = null, không có EXP theo quái (EXP của boss tính theo cả trận).
+     */
+    protected Enemy(float x, float y, int width, int height, float speed, int hp, int contactDamage,
+                    String spriteId, boolean showHealthBar) {
+        super(x, y, width, height, speed, hp);
+        this.type = null;
+        this.damage = contactDamage;
+        this.rewardExp = 0;
+        this.rewardScore = 0;
+        this.showHealthBar = showHealthBar;
+        this.animator = Animator.forSprite(spriteId);
+    }
 
-    /** Lớp con viết quỹ đạo di chuyển ở đây. */
-    protected abstract void move();
+    protected static int spriteWidth(EnemyType t) { return SpriteCatalog.get(GameData.get().enemy(t).sprite()).targetW(); }
+
+    protected static int spriteHeight(EnemyType t) { return SpriteCatalog.get(GameData.get().enemy(t).sprite()).targetH(); }
+
+    // ===== MỖI FRAME =====
 
     @Override
     public final void update() {
         if (!isAlive) return;
-        move();
-        if (contactTimer > 0) contactTimer--;
         updateAnimation();
-        attack();
+        if (contactTimer > 0) contactTimer--;
+        move();
+        if (weapon != null && isVisible()) {      // quái chưa vào màn hình thì chưa bắn
+            weapon.mountOnEnemy(this);
+            weapon.update();
+        }
         checkOffScreen();
     }
 
+    /** Quỹ đạo di chuyển riêng của từng loại quái. */
+    protected abstract void move();
+
+    /** Hủy (không tính là bị hạ, không có thưởng) khi quái bay quá đáy màn hình hoặc xa hai bên. Phía trên không tính vì quái sinh ra ở trên. */
+    protected void checkOffScreen() {
+        if (y > GameConfig.SCREEN_HEIGHT || x + width < -OFFSCREEN_MARGIN || x > GameConfig.SCREEN_WIDTH + OFFSCREEN_MARGIN) {
+            destroy();
+        }
+    }
+
     @Override
-    public final void render(Graphics g) {
+    public void render(Graphics g) {
         if (!isAlive) return;
         if (!drawSprite(g)) drawPlaceholder(g);
         drawHealthBar(g);
     }
 
-    /** Hình dự phòng khi chưa có sprite. Lớp con ghi đè để đổi màu/hình. */
+    /** Hình tạm khi chưa có sprite. */
     protected void drawPlaceholder(Graphics g) {
         g.setColor(Color.RED);
-        g.fillRect((int) x, (int) y, width, height);
-    }
-
-    // ===== TẤN CÔNG =====
-
-    /**
-     * Tấn công: gắn vũ khí vào quái và để vũ khí tự bắn theo hồi chiêu của nó.
-     * Chỉ bắn khi đã vào màn hình. Lớp con có thể ghi đè cho kiểu tấn công đặc biệt.
-     */
-    public void attack() {
-        if (weapon == null || y + height <= 0) return;
-        weapon.mountOnEnemy(this);
-        weapon.update();
-    }
-
-    /** Lấy đạn quái vừa bắn (GamePanel gọi mỗi frame). */
-    public List<Projectile> pollProjectiles() {
-        if (weapon == null) return Collections.emptyList();
-        return weapon.pollProjectiles();
-    }
-
-    // ===== VẬT PHẨM VÀ PHẦN THƯỞNG =====
-
-    /** Rơi vật phẩm khi chết theo dropTable. @return Item mới hoặc null nếu không rơi. */
-    public Item dropItem() {
-        return ItemFactory.createRandom(getCenterX(), getCenterY(), dropTable);
-    }
-
-    /**
-     * Nhận thưởng đúng MỘT lần khi quái chết do hết máu (không tính quái bay ra khỏi màn hình).
-     * @return true nếu lần này mới được nhận thưởng
-     */
-    public boolean claimReward() {
-        if (!isDead() || rewardClaimed) return false;
-        rewardClaimed = true;
-        return true;
-    }
-
-    // ===== VA CHẠM VỚI PLAYER =====
-
-    public boolean isContactReady() { return contactTimer <= 0; }
-
-    public void startContactCooldown() { contactTimer = CONTACT_COOLDOWN_FRAMES; }
-
-    // ===== KỸ NĂNG ĐẶC BIỆT CỦA PLAYER =====
-
-    /** Boss ghi đè trả true: chịu sát thương giảm và không bị đẩy lùi. */
-    public boolean isBoss() { return false; }
-
-    /**
-     * Đẩy lùi lên phía trên (khi trúng Tiếng Gáy Thần Sấm).
-     * Quái có quỹ đạo tính theo vị trí tuyệt đối (Eagle) hoặc có điểm chốt (RobotChicken) ghi đè hàm này.
-     */
-    public void knockback(float pixels) {
-        y = Math.max(y - pixels, -height / 2f);
-    }
-
-    // ===== HÀM HỖ TRỢ =====
-
-    protected void checkOffScreen() {
-        if (isOutOfScreen()) destroy();
+        g.fillRect(Math.round(x), Math.round(y), width, height);
     }
 
     protected void drawHealthBar(Graphics g) {
         if (!showHealthBar) return;
         int barHeight = 4;
-        int barY = (int) y - 6;
+        int barY = Math.round(y) - 6;
         g.setColor(Color.DARK_GRAY);
-        g.fillRect((int) x, barY, width, barHeight);
+        g.fillRect(Math.round(x), barY, width, barHeight);
         g.setColor(Color.GREEN);
-        g.fillRect((int) x, barY, (int) (width * getHpRatio()), barHeight);
+        g.fillRect(Math.round(x), barY, Math.round(width * getHpRatio()), barHeight);
     }
 
-    /** Trang bị vũ khí cho quái (gọi trong constructor lớp con). */
-    protected void setWeapon(Weapon weapon) {
-        this.weapon = weapon;
-        if (weapon != null) {
-            weapon.setTarget(target);
-            weapon.resetCooldown();
-        }
+    @Override
+    public Rectangle getBounds() {
+        int w = Math.round(width * HITBOX_RATIO);
+        int h = Math.round(height * HITBOX_RATIO);
+        return new Rectangle(Math.round(getCenterX() - w / 2f), Math.round(getCenterY() - h / 2f), w, h);
     }
 
-    /** Đặt mục tiêu để nhắm bắn / lao tới (EnemyFactory gọi khi tạo quái). */
-    public void setTarget(GameObject target) {
-        this.target = target;
-        if (weapon != null) weapon.setTarget(target);
+    // ===== TRẠNG THÁI =====
+
+    /** Quái có ít nhất một phần trong màn hình (chỉ khi đó mới nhận đạn và bắn). */
+    public boolean isVisible() {
+        return y + height > 0 && y < GameConfig.SCREEN_HEIGHT && x + width > 0 && x < GameConfig.SCREEN_WIDTH;
+    }
+
+    /** Boss đang lướt ra khỏi màn thì bất tử; quái thường luôn nhận sát thương. */
+    public boolean isInvulnerable() { return false; }
+
+    public boolean isBoss() { return false; }
+
+    /** Đẩy lùi lên trên (chiêu cuối). Lớp con có quỹ đạo phụ thuộc vị trí thì ghi đè. */
+    public void knockback(float pixels) { y -= pixels; }
+
+    // ===== THƯỞNG, VA CHẠM =====
+
+    /** true đúng MỘT lần sau khi quái bị hạ bằng sát thương (không tính quái tự bay khỏi màn hình). */
+    public boolean claimReward() {
+        if (rewardClaimed || !isDead()) return false;
+        rewardClaimed = true;
+        return true;
+    }
+
+    public boolean isContactReady() { return contactTimer <= 0; }
+
+    public void startContactCooldown() { contactTimer = GameData.get().rules().contactCooldownFrames(); }
+
+    // ===== VŨ KHÍ =====
+
+    protected void setWeapon(Weapon w) { this.weapon = w; if (w != null) w.setTarget(target); }
+
+    public Weapon getWeapon() { return weapon; }
+
+    public List<Projectile> pollProjectiles() {
+        return weapon == null ? new ArrayList<>() : weapon.pollProjectiles();
+    }
+
+    public void setTarget(GameObject t) {
+        this.target = t;
+        if (weapon != null) weapon.setTarget(t);
     }
 
     protected GameObject getTarget() { return target; }
 
-    public Weapon getWeapon() { return weapon; }
+    /** Đặt lại máu theo số hit (boss chia nhỏ: máu = số hit x sát thương gốc). */
+    public void overrideHealth(int hp) {
+        setMaxHp(hp);
+        fullHeal();
+    }
+
+    // ===== GETTER =====
+
+    public EnemyType getType() { return type; }
     public int getDamage() { return damage; }
     public int getRewardExp() { return rewardExp; }
-    public int getRewardGold() { return rewardGold; }
-    /** Điểm thưởng = EXP x 10. */
-    public int getRewardScore() { return rewardExp * 10; }
+    public int getRewardScore() { return rewardScore; }
 }

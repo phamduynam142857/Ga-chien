@@ -1,0 +1,6 @@
+id,name_vi,sprite,hits_easy,hits_normal,hits_hard,volley_easy,volley_normal,volley_hard,bullet_damage,bullet_speed,fire_cooldown_frames,contact_damage,reward_exp,reward_score,note
+BOSS_TURKEY,Bác Gà Tây Khổng Lồ,boss1_turkey,60,80,100,5,7,9,4,4.0,110,20,100,2000,máu = số hit x 10 (sát thương gốc Hạt Ngô cấp 0); số hit đề xuất
+BOSS_DUCK_CAPTAIN,Vịt Đầu Đàn,boss2_duck_captain,35,45,55,5,7,9,4,4.0,120,20,150,3000,hit theo tài liệu; sau 50% tách thành chuỗi quái nhỏ (xem boss_phases.csv)
+BOSS_MIMI,Vịt Mimi,boss3_mimi,40,50,65,5,7,9,4,6.0,60,20,200,4000,đạn thường nhanh hơn; thỉnh thoảng nhả chùm
+BOSS_THUNDER_EAGLE,Tướng Ưng Sấm,boss4_thunder_eagle,125,160,200,0,0,0,8,5.0,0,25,300,5000,"gió, sét, dash; thời gian báo trước xem boss_phases.csv"
+BOSS_SKY_EAGLE,Thiên Ưng,boss5_sky_eagle,440,560,600,5,7,9,5,5.0,130,20,500,10000,3 giai đoạn: chùm đạn -> dash -> vùng sát thương (đã bỏ giai đoạn đạn nổ)

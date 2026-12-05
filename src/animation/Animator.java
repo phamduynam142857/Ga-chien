@@ -4,10 +4,11 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 
 /**
- * Quản lý các Animation theo tên trạng thái ("idle", "hit", "die"...) của MỘT đối tượng.
- * GameObject.render() chỉ cần gọi draw(); nếu chưa có sprite (draw trả false) thì tự vẽ hình dự phòng.
+ * Bộ phát animation của MỘT đối tượng. Mỗi đối tượng có Animator riêng (đếm khung riêng),
+ * nhưng các khung ảnh thì dùng chung bộ nhớ đệm của AssetLoader.
  */
 public class Animator {
 
@@ -15,17 +16,17 @@ public class Animator {
     private Animation current;
     private String currentName;
 
-    public void addAnimation(String name, Animation animation) {
-        animations.put(name, animation);
-        if (current == null) play(name);
+    public void addAnimation(String name, Animation a) {
+        animations.put(name, a);
+        if (current == null) { current = a; currentName = name; }
     }
 
-    /** Chuyển sang animation khác (nếu đang chạy đúng animation đó thì giữ nguyên). */
+    /** Chuyển sang animation khác. Gọi lại đúng animation đang chạy thì không reset. */
     public void play(String name) {
         if (name.equals(currentName)) return;
-        Animation next = animations.get(name);
-        if (next == null) return;
-        current = next;
+        Animation a = animations.get(name);
+        if (a == null) throw new IllegalArgumentException("Không có animation: " + name);
+        current = a;
         currentName = name;
         current.reset();
     }
@@ -34,26 +35,40 @@ public class Animator {
         if (current != null) current.update();
     }
 
-    /** @return true nếu đã vẽ được sprite; false nếu chưa có ảnh (nơi gọi vẽ hình dự phòng). */
-    public boolean draw(Graphics g, int x, int y, int width, int height) {
+    /** Vẽ khung hiện tại với góc trên-trái tại (x, y). Trả false nếu chưa có hình để vẽ. */
+    public boolean draw(Graphics g, int x, int y) {
         if (current == null) return false;
-        BufferedImage frame = current.getCurrentFrame();
-        if (frame == null) return false;
-        g.drawImage(frame, x, y, width, height, null);
+        g.drawImage(current.getCurrentFrame(), x, y, null);
         return true;
     }
 
+    public BufferedImage getCurrentFrame() { return current == null ? null : current.getCurrentFrame(); }
+
     public boolean isFinished() { return current != null && current.isFinished(); }
 
-    /**
-     * Tạo nhanh Animator một trạng thái "idle" từ ảnh prefix_0.png, prefix_1.png...
-     * @return null nếu chưa có ảnh (đối tượng sẽ dùng hình dự phòng).
-     */
-    public static Animator createIdle(String prefix, int frameCount, int frameDelay) {
-        BufferedImage[] frames = AssetLoader.loadFrames(prefix, frameCount);
-        if (frames.length == 0) return null;
-        Animator animator = new Animator();
-        animator.addAnimation("idle", new Animation(frames, frameDelay, true));
-        return animator;
+    public int getWidth() { return current == null ? 0 : current.getCurrentFrame().getWidth(); }
+
+    public int getHeight() { return current == null ? 0 : current.getCurrentFrame().getHeight(); }
+
+    /** Cho các quái cùng loại không nhấp nháy đồng bộ. */
+    public Animator randomizePhase(Random r) {
+        if (current != null) current.setFrameIndex(r.nextInt(current.getFrameCount()));
+        return this;
+    }
+
+    /** Tạo Animator một animation tên "default" từ sprite trong animations.csv. */
+    public static Animator forSprite(String spriteId) {
+        return forFrames(AssetLoader.loadSprite(spriteId), SpriteCatalog.get(spriteId));
+    }
+
+    /** Như forSprite nhưng nhuộm đỏ (dùng tạm cho đạn của quái cho tới khi có ảnh riêng). */
+    public static Animator forSpriteTintedRed(String spriteId) {
+        return forFrames(AssetLoader.loadSpriteTintedRed(spriteId), SpriteCatalog.get(spriteId));
+    }
+
+    private static Animator forFrames(BufferedImage[] frames, SpriteDef d) {
+        Animator an = new Animator();
+        an.addAnimation("default", new Animation(frames, d.delay(), d.loop()));
+        return an;
     }
 }

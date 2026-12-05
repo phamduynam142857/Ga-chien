@@ -1,0 +1,12 @@
+# BẢN NHÁP: nhóm viết lại theo kịch bản chính thức.
+# Câu hỏi cuối [POST] chốt kết thúc: result phải là FORGIVE, LEAVE hoặc REVENGE (xem StoryProgress.computeEnding).
+[PRE]
+||Tổ Đại Bàng. Gió lạnh buốt, thép và lông vũ sáng lên dưới ánh trăng.
+Thiên Ưng|portrait_thien_ung|Một con gà không biết bay mà dám leo tới tận đây? Thú vị đấy.
+Coco|portrait_coco|Tôi không đến để bay. Tôi đến để bảo vệ nông trại và đưa Mimi về nhà.
+[POST]
+Thiên Ưng|portrait_thien_ung|Ta... thua rồi sao. Cánh thép của ta cũng gãy được. Ngươi định làm gì ta?
+Coco|portrait_coco|Mọi thứ đã kết thúc. Giờ tôi phải quyết định.
+?|stage5_final|Tha thứ, và cùng xây lại nông trại|result=FORGIVE
+?|stage5_final|Quay lưng ra đi, tìm một chân trời mới|result=LEAVE
+?|stage5_final|Trả mối thù này ngay hôm nay|result=REVENGE

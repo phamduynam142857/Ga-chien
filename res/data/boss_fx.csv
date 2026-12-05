@@ -1,0 +1,6 @@
+effect,story,boss_mode,endless,note
+WARNING_BANNER,1,1,1,dải WARNING 3 giây trước khi boss vào
+BOSS_HP_BAR,1,1,1,thanh máu boss ở giữa mép trên
+TELEGRAPH_LINES,1,1,1,vạch báo trước gió / dash / vùng sát thương (chỉ ở boss có cơ chế đó)
+SCREEN_SHAKE_ENTER,1,1,1,"rung màn hình khoảng 0,5 giây khi boss vào sân"
+PHASE_CHANGE_FLASH,1,1,1,chớp sáng và dừng ngắn khi boss đổi phase

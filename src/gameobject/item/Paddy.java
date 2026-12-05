@@ -1,21 +1,13 @@
 package gameobject.item;
 
 import gameobject.Player;
+import gameobject.type.ItemType;
 
-import java.awt.Color;
-
-/** Hạt thóc: hồi 20 máu. */
+/** HẠT THÓC: hồi máu. */
 public class Paddy extends Item {
-    private static final int SIZE = 24;
 
-    public Paddy(float centerX, float centerY) {
-        super(ItemType.PADDY, centerX - SIZE / 2f, centerY - SIZE / 2f, SIZE, SIZE, 2f, 20);
-        this.color = Color.ORANGE;
-        this.label = "+";
-    }
+    public Paddy(float centerX, float centerY) { super(ItemType.PADDY, centerX, centerY); }
 
     @Override
-    public void applyEffect(Player player) {
-        player.heal(value);                    // hồi 20 máu
-    }
+    public void applyEffect(Player player) { player.heal(value); }
 }

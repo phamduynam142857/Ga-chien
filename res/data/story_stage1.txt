@@ -1,0 +1,10 @@
+# BẢN NHÁP do Claude viết để game chạy thử đủ luồng; nhóm viết lại theo kịch bản chính thức.
+# Định dạng xem DialogueScript.java hoặc PIPELINE_GaChien.md mục 14.
+[PRE]
+||Lễ hội mùa gặt năm ấy, Thiên Ưng giáng xuống nông trại. Mimi bỏ đi theo ông ta, chỉ để lại một câu: "Coco không bay được."
+Coco|portrait_coco|Mình... mình sẽ không để em ấy đi như vậy.
+Sư phụ Cựa Sắt|portrait_master|Muốn đuổi theo đại bàng, trước hết phải đứng vững trên mặt đất. Bắt đầu từ sân nông trại đi, nhóc.
+Sư phụ Cựa Sắt|portrait_master|Di chuyển bằng WASD hoặc mũi tên, súng sẽ tự bắn. Nhặt xu, nhặt thóc, và đừng để cạn máu.
+[POST]
+Coco|portrait_coco|Bác Gà Tây... bác cũng bị tẩy não sao?
+Pi|portrait_pi|Anh Coco ơi! Ghé tiệm của em nhé, em có nhiều đồ hay lắm!

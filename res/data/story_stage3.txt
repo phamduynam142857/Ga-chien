@@ -1,0 +1,15 @@
+# BẢN NHÁP: nhóm viết lại theo kịch bản chính thức.
+# Câu hỏi [MID] cộng điểm Lòng Dũng Cảm; điểm này cùng lựa chọn cuối màn 5 quyết định kết thúc A, B hay C.
+[PRE]
+||Thành Phố Trên Mây. Giữa tầng mây trắng xóa, một bóng vịt nhỏ chắn ngang đường.
+Coco|portrait_coco|Mimi? Là em sao?
+Mimi|portrait_mimi|Tôi không biết anh là ai. Thiên Ưng nói anh là kẻ cản đường.
+[MID]
+Mimi|portrait_mimi|Đừng cản đường tôi! Tôi phải làm theo lệnh!
+Coco|portrait_coco|Em bị ép buộc, đúng không? Anh phải làm gì đây?
+?|stage3_mimi|Tha thứ cho Mimi, nói em ấy nghe lòng mình|courage=+2;result=FORGIVE
+?|stage3_mimi|Giữ vững quyết tâm, đánh thức em ấy bằng sức mạnh|courage=+1;result=RESOLVE
+?|stage3_mimi|Gạt em ấy ra, đi tiếp một mình|courage=0;result=COLD
+[POST]
+Mimi|portrait_mimi|Coco... là anh sao? Em đã mơ một giấc mơ rất dài và rất lạnh...
+Mimi|portrait_mimi|Thiên Ưng không chỉ muốn em. Ông ta muốn cả nông trại của chúng ta.

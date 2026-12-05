@@ -1,0 +1,16 @@
+wave,role,composition,total,formation,boss_id,escort
+1,Khởi động,6G,6,hàng ngang,,NONE
+2,Đỉnh,6G+4V,10,2 đợt nối tiếp,,NONE
+3,Boss,2G,Boss+4,"Gà Tây đi ngang, phase 2 thêm 2G",BOSS_TURKEY,START
+4,Thở,4V+4Q,8,2 đợt,,NONE
+5,Đỉnh,6V+8Q,14,chữ V ngược,,NONE
+6,Boss,4V,Boss+8,"đội hình chữ V, bổ nhào; phase 2 thêm 4V",BOSS_DUCK_CAPTAIN,START_HALF
+7,Thở,2R+6V,8,lá chắn,,NONE
+8,Đỉnh,4V+6R+6Q,16,so le,,NONE
+9,Boss,4Q,Boss+8,di chuyển biến ảo; phase 2 thêm 4Q,BOSS_MIMI,START_HALF
+10,Thở,6Q+4U,10,2 đợt,,NONE
+11,Đỉnh,4Q+6R+8U,18,gọng kìm,,NONE
+12,Boss,4U,Boss+8,"tia cảnh báo, giật sét; phase 2 thêm 4U",BOSS_THUNDER_EAGLE,START_HALF
+13,Thở,3V+3Q+3R+3U,12,"hàng ngang đa tầng, 2 đợt",,NONE
+14,Đỉnh,4Q+8R+8U,20,"hai cánh, 3 đợt",,NONE
+15,Boss,4U,Boss+4,3 giai đoạn; phase 2 gọi 4U,BOSS_SKY_EAGLE,HALF
